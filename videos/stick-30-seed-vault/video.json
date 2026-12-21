@@ -1,0 +1,152 @@
+{
+ "id": "stick-30-seed-vault",
+ "kind": "stick",
+ "title": "The Arctic Freezer That Saves the World's Seeds",
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "voice": {
+  "engine": "kokoro-v1.0",
+  "voice": "am_fenrir",
+  "speed": 1.0,
+  "lang": "en-us"
+ },
+ "series": null,
+ "lines": [
+  {
+   "text": "An Arctic mountain hides a freezer for the world's seeds.",
+   "pose": "point",
+   "prop": {
+    "kind": "stamp",
+    "text": "SEEDS"
+   },
+   "label": "SVALBARD, NORWAY"
+  },
+  {
+   "text": "It's on a Norwegian island, about eight hundred miles from the North Pole.",
+   "pose": "explain",
+   "prop": {
+    "kind": "icon",
+    "name": "map"
+   }
+  },
+  {
+   "text": "Seed banks around the world send copies of their seeds here, as a backup.",
+   "pose": "hold",
+   "prop": {
+    "kind": "stamp",
+    "text": "BACKUP"
+   }
+  },
+  {
+   "text": "Why the Arctic? Because of the cold.",
+   "pose": "think",
+   "prop": {
+    "kind": "icon",
+    "name": "question"
+   }
+  },
+  {
+   "text": "The seeds are kept at minus eighteen degrees Celsius.",
+   "pose": "pointUp",
+   "prop": {
+    "kind": "stamp",
+    "text": "MINUS 18 C"
+   },
+   "label": "MINUS 18°C"
+  },
+  {
+   "text": "The vault is carved into a mountain, under thick permafrost.",
+   "pose": "point",
+   "prop": {
+    "kind": "stamp",
+    "text": "PERMAFROST"
+   }
+  },
+  {
+   "text": "So even if the power fails, the seeds will likely stay frozen.",
+   "pose": "cheer",
+   "prop": {
+    "kind": "icon",
+    "name": "check"
+   }
+  },
+  {
+   "text": "By 2015, it held more than eight hundred and fifty thousand seed samples.",
+   "pose": "explain",
+   "prop": {
+    "kind": "stamp",
+    "text": "850,000+"
+   }
+  },
+  {
+   "text": "For seven years, nothing came out. Then came the war in Syria.",
+   "pose": "sad",
+   "prop": {
+    "kind": "town",
+    "fire": true
+   }
+  },
+  {
+   "text": "A big seed bank near Aleppo was caught in the war.",
+   "pose": "sad",
+   "prop": {
+    "kind": "icon",
+    "name": "map"
+   }
+  },
+  {
+   "text": "So in 2015, it made the vault's first ever withdrawal.",
+   "pose": "point",
+   "prop": {
+    "kind": "stamp",
+    "text": "FIRST"
+   },
+   "label": "2015 · FIRST WITHDRAWAL"
+  },
+  {
+   "text": "One hundred and twenty-eight boxes, holding thirty-eight thousand seed samples, went to Lebanon and Morocco.",
+   "pose": "hold",
+   "prop": {
+    "kind": "icon",
+    "name": "plane"
+   },
+   "label": "128 BOXES"
+  },
+  {
+   "text": "There, scientists planted them and grew fresh seeds.",
+   "pose": "crouch",
+   "prop": {
+    "kind": "stamp",
+    "text": "GROW"
+   }
+  },
+  {
+   "text": "In 2017, around fourteen thousand new packets went back to the Arctic.",
+   "pose": "cheer",
+   "prop": {
+    "kind": "icon",
+    "name": "map"
+   },
+   "label": "2017"
+  },
+  {
+   "text": "The backup did its job, and fresh copies went back into the freezer.",
+   "pose": "cheer",
+   "prop": {
+    "kind": "icon",
+    "name": "check"
+   }
+  },
+  {
+   "text": "That's the last story in this series. Thanks for watching all thirty. Follow for the next series.",
+   "pose": "wave",
+   "prop": {
+    "kind": "icon",
+    "name": "check"
+   },
+   "label": "THE END"
+  }
+ ],
+ "day": 30
+}

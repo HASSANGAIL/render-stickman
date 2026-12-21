@@ -1,0 +1,188 @@
+{
+ "id": "stick-20-milgram",
+ "kind": "stick",
+ "title": "The Experiment Where People Obeyed Too Much",
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "voice": {
+  "engine": "kokoro-v1.0",
+  "voice": "am_fenrir",
+  "speed": 1.0,
+  "lang": "en-us"
+ },
+ "series": null,
+ "lines": [
+  {
+   "text": "In 1961, ordinary people were told to shock a stranger.",
+   "pose": "shocked",
+   "prop": {
+    "kind": "crowd",
+    "n": 4,
+    "pose": "stand"
+   },
+   "label": "YALE · 1961"
+  },
+  {
+   "text": "It was run at Yale by Stanley Milgram.",
+   "pose": "explain",
+   "prop": {
+    "kind": "icon",
+    "name": "hat"
+   },
+   "label": "STANLEY MILGRAM"
+  },
+  {
+   "text": "He wanted to know why people follow terrible orders.",
+   "pose": "think",
+   "prop": {
+    "kind": "icon",
+    "name": "question"
+   }
+  },
+  {
+   "text": "Each volunteer was the teacher. A man in the next room was the learner.",
+   "prop": {
+    "kind": "split",
+    "a": {
+     "label": "TEACHER",
+     "pose": "sit"
+    },
+    "b": {
+     "label": "LEARNER",
+     "pose": "sit"
+    }
+   }
+  },
+  {
+   "text": "Every wrong answer meant a shock, a little stronger each time.",
+   "pose": "point",
+   "prop": {
+    "kind": "icon",
+    "name": "bulb"
+   }
+  },
+  {
+   "text": "The switches went from 15 volts up to 450, the last ones marked XXX.",
+   "pose": "pointUp",
+   "prop": {
+    "kind": "timer",
+    "from": 15,
+    "to": 450,
+    "unit": "volts"
+   },
+   "label": "15 TO 450 VOLTS"
+  },
+  {
+   "text": "As the shocks grew, the learner cried out in pain.",
+   "pose": "sad",
+   "prop": {
+    "kind": "stamp",
+    "text": "450 V"
+   }
+  },
+  {
+   "text": "If they hesitated, the experimenter calmly said: please continue.",
+   "pose": "explain",
+   "prop": {
+    "kind": "stamp",
+    "text": "CONTINUE"
+   }
+  },
+  {
+   "text": "Here's the twist. The shocks were fake. The learner was an actor.",
+   "pose": [
+    "shocked",
+    "laugh"
+   ],
+   "prop": {
+    "kind": "stamp",
+    "text": "FAKE"
+   }
+  },
+  {
+   "text": "But the volunteers were told it was real.",
+   "pose": "shrug",
+   "prop": {
+    "kind": "icon",
+    "name": "question"
+   }
+  },
+  {
+   "text": "Every one of them went up to 300 volts.",
+   "pose": "facepalm",
+   "prop": {
+    "kind": "stamp",
+    "text": "300 V"
+   },
+   "label": "ALL TO 300 VOLTS"
+  },
+  {
+   "text": "And sixty-five percent went all the way to 450.",
+   "pose": "shocked",
+   "prop": {
+    "kind": "bars",
+    "a": {
+     "label": "450 V",
+     "value": 65
+    },
+    "b": {
+     "label": "STOPPED",
+     "value": 35
+    },
+    "unit": "%"
+   },
+   "label": "65% TO THE END"
+  },
+  {
+   "text": "Later, researcher Gina Perry raised doubts.",
+   "pose": "think",
+   "prop": {
+    "kind": "icon",
+    "name": "newspaper"
+   },
+   "label": "2012"
+  },
+  {
+   "text": "She reported that only about half fully believed the shocks were real.",
+   "pose": "explain",
+   "prop": {
+    "kind": "split",
+    "a": {
+     "label": "BELIEVED",
+     "pose": "shocked"
+    },
+    "b": {
+     "label": "DOUBTED",
+     "pose": "shrug"
+    }
+   }
+  },
+  {
+   "text": "And among those who believed, about two in three refused to go on.",
+   "pose": "point",
+   "prop": {
+    "kind": "stamp",
+    "text": "REFUSED"
+   }
+  },
+  {
+   "text": "The argument goes on. How far would you go if told to continue?",
+   "pose": "think",
+   "prop": {
+    "kind": "icon",
+    "name": "question"
+   }
+  },
+  {
+   "text": "Tomorrow, a different kind of trick: a dead man, a briefcase of fake secret plans, and the enemy fooled. That's tomorrow's story.",
+   "pose": "think",
+   "prop": {
+    "kind": "stamp",
+    "text": "TOP SECRET"
+   },
+   "label": "TOMORROW"
+  }
+ ],
+ "day": 20
+}

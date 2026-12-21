@@ -1,0 +1,165 @@
+{
+ "id": "stick-21-mincemeat",
+ "kind": "stick",
+ "title": "The Dead Man Who Fooled Hitler",
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "voice": {
+  "engine": "kokoro-v1.0",
+  "voice": "am_fenrir",
+  "speed": 1.0,
+  "lang": "en-us"
+ },
+ "series": null,
+ "lines": [
+  {
+   "text": "In 1943, a dead man carried fake war plans.",
+   "pose": "shocked",
+   "prop": {
+    "kind": "stamp",
+    "text": "TOP SECRET"
+   },
+   "label": "1943"
+  },
+  {
+   "text": "A British trick called Operation Mincemeat.",
+   "pose": "laugh",
+   "prop": {
+    "kind": "stamp",
+    "text": "MINCEMEAT"
+   },
+   "label": "OPERATION MINCEMEAT"
+  },
+  {
+   "text": "The Allies planned to invade Sicily. They needed the Germans looking elsewhere.",
+   "pose": "point",
+   "prop": {
+    "kind": "icon",
+    "name": "map"
+   }
+  },
+  {
+   "text": "The idea: let the enemy find a body.",
+   "pose": "think",
+   "prop": {
+    "kind": "icon",
+    "name": "bulb"
+   }
+  },
+  {
+   "text": "The body was a homeless man who died after eating rat poison.",
+   "pose": "sad",
+   "prop": {
+    "kind": "icon",
+    "name": "cross"
+   }
+  },
+  {
+   "text": "They gave him a new life: Major William Martin, Royal Marines.",
+   "pose": "hold",
+   "prop": {
+    "kind": "icon",
+    "name": "hat"
+   },
+   "label": "MAJOR WILLIAM MARTIN"
+  },
+  {
+   "text": "In his pockets: love letters from a fiancée, Pam, and theatre tickets.",
+   "pose": "explain",
+   "prop": {
+    "kind": "icon",
+    "name": "newspaper"
+   }
+  },
+  {
+   "text": "And chained to his wrist, a briefcase of secret letters.",
+   "pose": "hold",
+   "prop": {
+    "kind": "stamp",
+    "text": "TOP SECRET"
+   }
+  },
+  {
+   "text": "The letters said the real targets were Greece and Sardinia. Sicily was just a fake.",
+   "pose": "pointUp",
+   "prop": {
+    "kind": "stamp",
+    "text": "GREECE",
+    "strike": "SICILY"
+   }
+  },
+  {
+   "text": "A submarine carried him, packed in dry ice.",
+   "pose": "walk",
+   "prop": {
+    "kind": "icon",
+    "name": "boat"
+   }
+  },
+  {
+   "text": "On 30 April 1943, the crew let him drift off Spain.",
+   "pose": "crouch",
+   "prop": {
+    "kind": "icon",
+    "name": "boat"
+   },
+   "label": "SPAIN · 30 APRIL 1943"
+  },
+  {
+   "text": "A local fisherman found him that same day.",
+   "pose": "point",
+   "prop": {
+    "kind": "crowd",
+    "n": 1,
+    "pose": "shocked"
+   }
+  },
+  {
+   "text": "Spain passed copies to German intelligence.",
+   "pose": "think",
+   "prop": {
+    "kind": "icon",
+    "name": "newspaper"
+   }
+  },
+  {
+   "text": "The Germans believed it, and sent reinforcements to Greece and Sardinia.",
+   "pose": [
+    "shocked",
+    "laugh"
+   ],
+   "prop": {
+    "kind": "icon",
+    "name": "map"
+   }
+  },
+  {
+   "text": "On 9 July, the Allies landed in Sicily, and took it faster than expected.",
+   "pose": "cheer",
+   "prop": {
+    "kind": "icon",
+    "name": "check"
+   },
+   "label": "SICILY · 9 JULY 1943"
+  },
+  {
+   "text": "In 1997, his real name was finally added to his grave in Spain.",
+   "pose": "sad",
+   "prop": {
+    "kind": "stamp",
+    "text": "1997"
+   }
+  },
+  {
+   "text": "Tomorrow, London in the summer of 1858, when the river smelled so bad it got a name: the Great Stink. That's tomorrow's story.",
+   "pose": "think",
+   "prop": {
+    "kind": "icon",
+    "name": "map"
+   },
+   "label": "TOMORROW"
+  }
+ ],
+ "day": 21
+}

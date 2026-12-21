@@ -1,0 +1,160 @@
+{
+ "id": "stick-26-gros-michel",
+ "kind": "stick",
+ "title": "The Banana Your Great-Grandparents Ate",
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "voice": {
+  "engine": "kokoro-v1.0",
+  "voice": "am_fenrir",
+  "speed": 1.0,
+  "lang": "en-us"
+ },
+ "series": null,
+ "lines": [
+  {
+   "text": "Your banana isn't the one your great-grandparents ate.",
+   "pose": "hold",
+   "prop": {
+    "kind": "stamp",
+    "text": "BANANA"
+   },
+   "label": "THE LOST BANANA"
+  },
+  {
+   "text": "Until the 1950s, the top export banana was called the Gros Michel.",
+   "pose": "point",
+   "prop": {
+    "kind": "stamp",
+    "text": "GROS MICHEL"
+   }
+  },
+  {
+   "text": "Its thick peel didn't bruise easily on long ship journeys.",
+   "pose": "explain",
+   "prop": {
+    "kind": "icon",
+    "name": "boat"
+   }
+  },
+  {
+   "text": "Some people describe its taste as stronger, almost like artificial banana flavour.",
+   "pose": "laugh",
+   "prop": {
+    "kind": "icon",
+    "name": "bulb"
+   }
+  },
+  {
+   "text": "Then whole plantations began to wilt and die.",
+   "pose": "sad",
+   "prop": {
+    "kind": "icon",
+    "name": "cross"
+   }
+  },
+  {
+   "text": "The cause was a fungus in the soil, known as Panama disease.",
+   "pose": "explain",
+   "prop": {
+    "kind": "stamp",
+    "text": "FUNGUS"
+   },
+   "label": "PANAMA DISEASE"
+  },
+  {
+   "text": "Bananas aren't grown from seeds. New plants grow from shoots of old ones.",
+   "pose": "explain",
+   "prop": {
+    "kind": "stamp",
+    "text": "SHOOTS"
+   }
+  },
+  {
+   "text": "So bananas of one kind are nearly identical, like copies.",
+   "pose": "point",
+   "prop": {
+    "kind": "crowd",
+    "n": 5,
+    "pose": "stand"
+   }
+  },
+  {
+   "text": "If the fungus can beat one plant, it can beat its neighbours too.",
+   "pose": "facepalm",
+   "prop": {
+    "kind": "crowd",
+    "n": 5,
+    "pose": "fall"
+   }
+  },
+  {
+   "text": "And it can survive in the soil for up to thirty years.",
+   "pose": "shocked",
+   "prop": {
+    "kind": "timer",
+    "from": 0,
+    "to": 30,
+    "unit": "years"
+   },
+   "label": "UP TO 30 YEARS"
+  },
+  {
+   "text": "In the 1950s, it wiped out vast areas of Gros Michel farms in Central America.",
+   "pose": "sad",
+   "prop": {
+    "kind": "icon",
+    "name": "map"
+   },
+   "label": "1950s"
+  },
+  {
+   "text": "So exporters switched to a banana that resists it: the Cavendish.",
+   "pose": "cheer",
+   "prop": {
+    "kind": "stamp",
+    "text": "CAVENDISH",
+    "strike": "GROS MICHEL"
+   }
+  },
+  {
+   "text": "Today, the Cavendish is the world's most popular banana.",
+   "pose": "point",
+   "prop": {
+    "kind": "icon",
+    "name": "check"
+   }
+  },
+  {
+   "text": "The Gros Michel didn't vanish. It's still grown on land the fungus hasn't reached.",
+   "pose": "explain",
+   "prop": {
+    "kind": "icon",
+    "name": "map"
+   }
+  },
+  {
+   "text": "But a new strain of the fungus is now threatening the Cavendish too.",
+   "pose": "shocked",
+   "prop": {
+    "kind": "stamp",
+    "text": "NEW STRAIN"
+   },
+   "label": "TROPICAL RACE 4"
+  },
+  {
+   "text": "Next, traffic jams that start with no crash and no roadworks at all. That's tomorrow's story.",
+   "pose": "think",
+   "prop": {
+    "kind": "car",
+    "water": [
+     0,
+     0
+    ]
+   },
+   "label": "TOMORROW"
+  }
+ ],
+ "day": 26
+}

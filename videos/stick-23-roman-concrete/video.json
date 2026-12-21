@@ -1,0 +1,161 @@
+{
+ "id": "stick-23-roman-concrete",
+ "kind": "stick",
+ "title": "Why Roman Concrete Gets Stronger in the Sea",
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "voice": {
+  "engine": "kokoro-v1.0",
+  "voice": "am_fenrir",
+  "speed": 1.0,
+  "lang": "en-us"
+ },
+ "series": null,
+ "lines": [
+  {
+   "text": "Roman harbour walls have lasted about 2,000 years at sea.",
+   "pose": "point",
+   "prop": {
+    "kind": "timer",
+    "from": 0,
+    "to": 2000,
+    "unit": "years"
+   },
+   "label": "ABOUT 2,000 YEARS"
+  },
+  {
+   "text": "Modern concrete in seawater often starts crumbling within decades.",
+   "prop": {
+    "kind": "split",
+    "a": {
+     "label": "ROMAN",
+     "pose": "cheer"
+    },
+    "b": {
+     "label": "MODERN",
+     "pose": "sad"
+    }
+   }
+  },
+  {
+   "text": "The Romans mixed lime, seawater, volcanic ash and chunks of volcanic rock.",
+   "pose": "explain",
+   "prop": {
+    "kind": "stamp",
+    "text": "ASH"
+   }
+  },
+  {
+   "text": "In 2017, a team led by Marie Jackson at the University of Utah drilled into old Roman harbours.",
+   "pose": "point",
+   "prop": {
+    "kind": "icon",
+    "name": "boat"
+   },
+   "label": "2017 · UTAH"
+  },
+  {
+   "text": "They found seawater seeping through the concrete, slowly dissolving bits of the ash.",
+   "pose": "explain",
+   "prop": {
+    "kind": "stamp",
+    "text": "SEAWATER"
+   }
+  },
+  {
+   "text": "From that, new crystals grew, and locked the concrete together.",
+   "pose": "cheer",
+   "prop": {
+    "kind": "stamp",
+    "text": "CRYSTALS"
+   }
+  },
+  {
+   "text": "The sea that wears down our concrete was making theirs stronger.",
+   "pose": "pointUp",
+   "prop": {
+    "kind": "stamp",
+    "text": "STRONGER"
+   }
+  },
+  {
+   "text": "In 79 AD, Pliny the Elder said it grew stronger every day.",
+   "pose": "explain",
+   "prop": {
+    "kind": "icon",
+    "name": "newspaper"
+   },
+   "label": "79 AD"
+  },
+  {
+   "text": "Then, in 2023, MIT researchers found a second secret.",
+   "pose": "think",
+   "prop": {
+    "kind": "icon",
+    "name": "bulb"
+   },
+   "label": "2023 · MIT"
+  },
+  {
+   "text": "Small white lumps of lime in the concrete, long seen as sloppy mixing.",
+   "pose": "facepalm",
+   "prop": {
+    "kind": "stamp",
+    "text": "SLOPPY?"
+   }
+  },
+  {
+   "text": "When a crack reaches a lump, water dissolves some of it, and it hardens again inside the crack.",
+   "pose": "explain",
+   "prop": {
+    "kind": "stamp",
+    "text": "CRACK"
+   }
+  },
+  {
+   "text": "In a lab test, the cracks sealed themselves within two weeks.",
+   "pose": "cheer",
+   "prop": {
+    "kind": "timer",
+    "from": 0,
+    "to": 2,
+    "unit": "weeks"
+   },
+   "label": "TWO WEEKS"
+  },
+  {
+   "text": "A sample made without that hot lime never healed.",
+   "pose": "sad",
+   "prop": {
+    "kind": "icon",
+    "name": "cross"
+   }
+  },
+  {
+   "text": "So the lumps weren't mistakes. They were built-in repair kits.",
+   "pose": "pointUp",
+   "prop": {
+    "kind": "icon",
+    "name": "check"
+   }
+  },
+  {
+   "text": "Our brains have weak spots too. In one study, a stranger was swapped mid-chat, and more than half missed it. That's tomorrow's story.",
+   "pose": "think",
+   "prop": {
+    "kind": "split",
+    "a": {
+     "label": "BEFORE",
+     "pose": "stand"
+    },
+    "b": {
+     "label": "AFTER",
+     "pose": "stand"
+    }
+   },
+   "label": "TOMORROW"
+  }
+ ],
+ "day": 23
+}

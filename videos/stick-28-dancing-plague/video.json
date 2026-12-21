@@ -1,0 +1,174 @@
+{
+ "id": "stick-28-dancing-plague",
+ "kind": "stick",
+ "title": "The Summer a Whole City Couldn't Stop Dancing",
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "voice": {
+  "engine": "kokoro-v1.0",
+  "voice": "am_fenrir",
+  "speed": 1.0,
+  "lang": "en-us"
+ },
+ "series": null,
+ "lines": [
+  {
+   "text": "In 1518, a woman began dancing, and kept going.",
+   "pose": "cheer",
+   "prop": {
+    "kind": "crowd",
+    "n": 1,
+    "pose": "cheer"
+   },
+   "label": "STRASBOURG · 1518"
+  },
+  {
+   "text": "Most records name her Frau Troffea.",
+   "pose": "point",
+   "prop": {
+    "kind": "icon",
+    "name": "newspaper"
+   }
+  },
+  {
+   "text": "She danced for about a week, stopping only to sleep.",
+   "pose": "cheer",
+   "prop": {
+    "kind": "timer",
+    "from": 0,
+    "to": 7,
+    "unit": "days"
+   }
+  },
+  {
+   "text": "Within days, more than thirty people had joined her.",
+   "pose": "shocked",
+   "prop": {
+    "kind": "crowd",
+    "n": 4,
+    "pose": "cheer"
+   }
+  },
+  {
+   "text": "By August, estimates range from fifty to four hundred dancers.",
+   "pose": "explain",
+   "prop": {
+    "kind": "bars",
+    "a": {
+     "label": "LOW",
+     "value": 50
+    },
+    "b": {
+     "label": "HIGH",
+     "value": 400
+    },
+    "unit": "people"
+   },
+   "label": "50 TO 400?"
+  },
+  {
+   "text": "So what did the city do?",
+   "pose": "think",
+   "prop": {
+    "kind": "icon",
+    "name": "question"
+   }
+  },
+  {
+   "text": "Doctors blamed overheated blood. Their advice was to dance it out.",
+   "pose": "explain",
+   "prop": {
+    "kind": "stamp",
+    "text": "HOT BLOOD"
+   }
+  },
+  {
+   "text": "The city hired musicians, and opened halls for the dancers.",
+   "pose": "laugh",
+   "prop": {
+    "kind": "crowd",
+    "n": 5,
+    "pose": "cheer"
+   }
+  },
+  {
+   "text": "It backfired, so the council banned public music and dancing.",
+   "pose": "facepalm",
+   "prop": {
+    "kind": "stamp",
+    "text": "BANNED"
+   }
+  },
+  {
+   "text": "Dancers were sent to a shrine of Saint Vitus, given red shoes and small crosses to hold.",
+   "pose": "walk",
+   "prop": {
+    "kind": "icon",
+    "name": "cross"
+   },
+   "label": "SAINT VITUS"
+  },
+  {
+   "text": "By September, the outbreak finally faded.",
+   "pose": "stand",
+   "prop": {
+    "kind": "icon",
+    "name": "check"
+   }
+  },
+  {
+   "text": "You may have heard that fifteen people died every day.",
+   "pose": "think",
+   "prop": {
+    "kind": "stamp",
+    "text": "15 A DAY?"
+   }
+  },
+  {
+   "text": "But Strasbourg's records from the time don't mention any deaths.",
+   "pose": "shrug",
+   "prop": {
+    "kind": "icon",
+    "name": "newspaper"
+   },
+   "label": "DISPUTED"
+  },
+  {
+   "text": "So what caused it? Some blame a fungus that poisons rye.",
+   "pose": "think",
+   "prop": {
+    "kind": "stamp",
+    "text": "FUNGUS"
+   }
+  },
+  {
+   "text": "But historian John Waller argues that poisoned people couldn't dance for days.",
+   "pose": "explain",
+   "prop": {
+    "kind": "icon",
+    "name": "cross"
+   },
+   "label": "JOHN WALLER"
+  },
+  {
+   "text": "His idea: famine, disease and superstition pushed people into a kind of shared trance.",
+   "pose": "explain",
+   "prop": {
+    "kind": "crowd",
+    "n": 5,
+    "pose": "think"
+   }
+  },
+  {
+   "text": "Next, a different kind of madness. In 1872, rich investors paid a fortune for a diamond field that had been faked. That's tomorrow's story.",
+   "pose": "think",
+   "prop": {
+    "kind": "icon",
+    "name": "money"
+   },
+   "label": "TOMORROW"
+  }
+ ],
+ "day": 28
+}

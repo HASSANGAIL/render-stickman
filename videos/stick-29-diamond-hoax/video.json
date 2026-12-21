@@ -1,0 +1,145 @@
+{
+ "id": "stick-29-diamond-hoax",
+ "kind": "stick",
+ "title": "The Diamond Field That Was Planted by Hand",
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "voice": {
+  "engine": "kokoro-v1.0",
+  "voice": "am_fenrir",
+  "speed": 1.0,
+  "lang": "en-us"
+ },
+ "series": null,
+ "lines": [
+  {
+   "text": "Two prospectors sold rich investors a fake diamond field.",
+   "pose": "laugh",
+   "prop": {
+    "kind": "crowd",
+    "n": 2,
+    "pose": "laugh"
+   },
+   "label": "1872"
+  },
+  {
+   "text": "Philip Arnold and John Slack showed bankers a pile of rough gems.",
+   "pose": "hold",
+   "prop": {
+    "kind": "stamp",
+    "text": "GEMS"
+   },
+   "label": "ARNOLD AND SLACK"
+  },
+  {
+   "text": "Some stones were taken to New York, to the famous jeweller Charles Tiffany.",
+   "pose": "point",
+   "prop": {
+    "kind": "icon",
+    "name": "hat"
+   }
+  },
+  {
+   "text": "They were valued at one hundred and fifty thousand dollars.",
+   "pose": "shocked",
+   "prop": {
+    "kind": "icon",
+    "name": "money"
+   },
+   "label": "$150,000"
+  },
+  {
+   "text": "A mining engineer, Henry Janin, visited the secret site and called it wonderfully rich.",
+   "pose": "cheer",
+   "prop": {
+    "kind": "icon",
+    "name": "map"
+   }
+  },
+  {
+   "text": "Investors bought out the two men for six hundred and sixty thousand dollars.",
+   "pose": "hold",
+   "prop": {
+    "kind": "icon",
+    "name": "money"
+   },
+   "label": "$660,000"
+  },
+  {
+   "text": "Then geologist Clarence King sent a team to check the site.",
+   "pose": "think",
+   "prop": {
+    "kind": "icon",
+    "name": "map"
+   },
+   "label": "CLARENCE KING"
+  },
+  {
+   "text": "Something was off. Every diamond came with about a dozen rubies, far too neat for nature.",
+   "pose": "think",
+   "prop": {
+    "kind": "stamp",
+    "text": "TOO NEAT"
+   }
+  },
+  {
+   "text": "Gems turned up only in disturbed ground, some in anthills with footprints nearby.",
+   "pose": "shocked",
+   "prop": {
+    "kind": "stamp",
+    "text": "FOOTPRINTS"
+   }
+  },
+  {
+   "text": "A ten-foot trench, where diamonds should have been, turned up none.",
+   "pose": "crouch",
+   "prop": {
+    "kind": "icon",
+    "name": "cross"
+   }
+  },
+  {
+   "text": "The field had been salted: stones pushed into the ground by hand.",
+   "pose": "facepalm",
+   "prop": {
+    "kind": "stamp",
+    "text": "SALTED"
+   }
+  },
+  {
+   "text": "The two men had bought about twenty thousand dollars of rough stones in London.",
+   "pose": "explain",
+   "prop": {
+    "kind": "icon",
+    "name": "money"
+   }
+  },
+  {
+   "text": "In November 1872, King warned the investors, and the scheme fell apart.",
+   "pose": "cheer",
+   "prop": {
+    "kind": "icon",
+    "name": "newspaper"
+   }
+  },
+  {
+   "text": "Arnold later paid one investor $150,000 to settle, without ever admitting a thing.",
+   "pose": "shrug",
+   "prop": {
+    "kind": "icon",
+    "name": "money"
+   }
+  },
+  {
+   "text": "Next, an Arctic vault with no diamonds, but something more precious: the world's seeds. That's tomorrow's story.",
+   "pose": "think",
+   "prop": {
+    "kind": "icon",
+    "name": "map"
+   },
+   "label": "TOMORROW"
+  }
+ ],
+ "day": 29
+}

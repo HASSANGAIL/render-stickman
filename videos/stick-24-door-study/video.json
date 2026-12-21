@@ -1,0 +1,183 @@
+{
+ "id": "stick-24-door-study",
+ "kind": "stick",
+ "title": "Strangers Were Swapped Mid-Chat. Most Missed It.",
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "voice": {
+  "engine": "kokoro-v1.0",
+  "voice": "am_fenrir",
+  "speed": 1.0,
+  "lang": "en-us"
+ },
+ "series": null,
+ "lines": [
+  {
+   "text": "Halfway through a chat, the stranger became someone else.",
+   "prop": {
+    "kind": "split",
+    "a": {
+     "label": "MAN 1",
+     "pose": "point"
+    },
+    "b": {
+     "label": "MAN 2",
+     "pose": "point"
+    }
+   },
+   "label": "THE DOOR STUDY"
+  },
+  {
+   "text": "In 1998, on a university campus, a man with a map asked people for directions.",
+   "pose": "point",
+   "prop": {
+    "kind": "icon",
+    "name": "map"
+   },
+   "label": "1998 · CORNELL"
+  },
+  {
+   "text": "Ten or fifteen seconds in, two men carrying a door walked right between them.",
+   "pose": "shocked",
+   "prop": {
+    "kind": "stamp",
+    "text": "DOOR"
+   }
+  },
+  {
+   "text": "Behind the door, the man with the map swapped places with one of the door carriers.",
+   "pose": "laugh",
+   "prop": {
+    "kind": "split",
+    "a": {
+     "label": "OUT",
+     "pose": "run"
+    },
+    "b": {
+     "label": "IN",
+     "pose": "stand"
+    }
+   }
+  },
+  {
+   "text": "The new man kept chatting, as if nothing had happened.",
+   "pose": "explain",
+   "prop": {
+    "kind": "icon",
+    "name": "map"
+   }
+  },
+  {
+   "text": "He had different clothes, a different height and a different voice.",
+   "pose": "point",
+   "prop": {
+    "kind": "stamp",
+    "text": "DIFFERENT"
+   }
+  },
+  {
+   "text": "Surely everyone would notice.",
+   "pose": "shrug",
+   "prop": {
+    "kind": "icon",
+    "name": "question"
+   }
+  },
+  {
+   "text": "Only seven out of fifteen people noticed the switch.",
+   "pose": "shocked",
+   "prop": {
+    "kind": "bars",
+    "a": {
+     "label": "NOTICED",
+     "value": 7
+    },
+    "b": {
+     "label": "MISSED",
+     "value": 8
+    },
+    "unit": "people"
+   },
+   "label": "7 OUT OF 15"
+  },
+  {
+   "text": "The rest kept giving directions to a total stranger.",
+   "pose": "facepalm",
+   "prop": {
+    "kind": "icon",
+    "name": "map"
+   }
+  },
+  {
+   "text": "Psychologists Daniel Simons and Daniel Levin call this change blindness.",
+   "pose": "explain",
+   "prop": {
+    "kind": "stamp",
+    "text": "BLINDNESS"
+   },
+   "label": "CHANGE BLINDNESS"
+  },
+  {
+   "text": "There was a twist. Everyone who noticed was about the same age as the men, twenty to thirty.",
+   "pose": "pointUp",
+   "prop": {
+    "kind": "crowd",
+    "n": 3,
+    "pose": "point"
+   }
+  },
+  {
+   "text": "The people who missed it were older.",
+   "pose": "think",
+   "prop": {
+    "kind": "crowd",
+    "n": 3,
+    "pose": "shrug"
+   }
+  },
+  {
+   "text": "The researchers suspected they saw just a student asking for help, not a face.",
+   "pose": "explain",
+   "prop": {
+    "kind": "stamp",
+    "text": "A STUDENT"
+   }
+  },
+  {
+   "text": "So they tried again, this time dressed as construction workers.",
+   "pose": "hold",
+   "prop": {
+    "kind": "icon",
+    "name": "hat"
+   },
+   "label": "EXPERIMENT TWO"
+  },
+  {
+   "text": "Now even young students mostly missed it. Only four of twelve noticed.",
+   "pose": "shocked",
+   "prop": {
+    "kind": "bars",
+    "a": {
+     "label": "NOTICED",
+     "value": 4
+    },
+    "b": {
+     "label": "MISSED",
+     "value": 8
+    },
+    "unit": "people"
+   }
+  },
+  {
+   "text": "One man used that kind of blind spot on purpose. He sold a fake painting to Hermann Göring. That's tomorrow's story.",
+   "pose": "think",
+   "prop": {
+    "kind": "stamp",
+    "text": "FAKE?"
+   },
+   "label": "TOMORROW"
+  }
+ ],
+ "day": 24
+}

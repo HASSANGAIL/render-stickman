@@ -1,0 +1,155 @@
+{
+ "id": "stick-22-great-stink",
+ "kind": "stick",
+ "title": "London Smelled So Bad, Parliament Nearly Left",
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "voice": {
+  "engine": "kokoro-v1.0",
+  "voice": "am_fenrir",
+  "speed": 1.0,
+  "lang": "en-us"
+ },
+ "series": null,
+ "lines": [
+  {
+   "text": "In 1858, London smelled so bad, Parliament nearly moved out.",
+   "pose": "facepalm",
+   "prop": {
+    "kind": "town"
+   },
+   "label": "LONDON · 1858"
+  },
+  {
+   "text": "The reason was the River Thames, full of raw sewage.",
+   "pose": "point",
+   "prop": {
+    "kind": "stamp",
+    "text": "SEWAGE"
+   }
+  },
+  {
+   "text": "More homes had flushing toilets, and more waste ran into the river.",
+   "pose": "explain",
+   "prop": {
+    "kind": "stamp",
+    "text": "FLUSH"
+   }
+  },
+  {
+   "text": "Then a hot summer dried the river, and the filth sat on its banks.",
+   "pose": "shocked",
+   "prop": {
+    "kind": "stamp",
+    "text": "HEAT"
+   },
+   "label": "THE GREAT STINK"
+  },
+  {
+   "text": "Parliament hung curtains soaked in chemicals. It didn't work.",
+   "pose": "facepalm",
+   "prop": {
+    "kind": "crowd",
+    "n": 4,
+    "pose": "facepalm"
+   }
+  },
+  {
+   "text": "They even talked about moving to Oxford.",
+   "pose": "shrug",
+   "prop": {
+    "kind": "icon",
+    "name": "map"
+   }
+  },
+  {
+   "text": "Now the people in charge could smell the problem for themselves.",
+   "pose": "laugh",
+   "prop": {
+    "kind": "crowd",
+    "n": 3,
+    "pose": "shocked"
+   }
+  },
+  {
+   "text": "A new sewer law passed in about seven weeks.",
+   "pose": "cheer",
+   "prop": {
+    "kind": "timer",
+    "from": 0,
+    "to": 7,
+    "unit": "weeks"
+   }
+  },
+  {
+   "text": "The engineer in charge was Joseph Bazalgette.",
+   "pose": "point",
+   "prop": {
+    "kind": "icon",
+    "name": "bulb"
+   },
+   "label": "JOSEPH BAZALGETTE"
+  },
+  {
+   "text": "His plan: eighty-two miles of big brick sewers, fed by about eleven hundred miles of street drains.",
+   "pose": "explain",
+   "prop": {
+    "kind": "icon",
+    "name": "map"
+   },
+   "label": "82 MILES OF SEWERS"
+  },
+  {
+   "text": "The work used about three hundred and eighteen million bricks.",
+   "pose": "hold",
+   "prop": {
+    "kind": "stamp",
+    "text": "318 MILLION"
+   }
+  },
+  {
+   "text": "And he built the tunnels far bigger than London needed, because he expected the city to grow.",
+   "pose": "pointUp",
+   "prop": {
+    "kind": "town"
+   }
+  },
+  {
+   "text": "In 1866, cholera struck again, mostly in one area not yet connected to his sewers.",
+   "pose": "sad",
+   "prop": {
+    "kind": "icon",
+    "name": "cross"
+   },
+   "label": "1866"
+  },
+  {
+   "text": "That helped prove cholera spreads through dirty water, not bad smells.",
+   "pose": "explain",
+   "prop": {
+    "kind": "stamp",
+    "text": "WATER",
+    "strike": "SMELL"
+   }
+  },
+  {
+   "text": "His Victorian tunnels are still part of London's sewers today.",
+   "pose": "cheer",
+   "prop": {
+    "kind": "icon",
+    "name": "check"
+   }
+  },
+  {
+   "text": "But Roman builders made harbour walls that have stood in seawater for about two thousand years. That's tomorrow's story.",
+   "pose": "think",
+   "prop": {
+    "kind": "icon",
+    "name": "boat"
+   },
+   "label": "TOMORROW"
+  }
+ ],
+ "day": 22
+}

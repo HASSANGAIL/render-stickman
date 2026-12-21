@@ -1,0 +1,167 @@
+{
+ "id": "stick-27-phantom-jam",
+ "kind": "stick",
+ "title": "The Traffic Jam With No Cause",
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "voice": {
+  "engine": "kokoro-v1.0",
+  "voice": "am_fenrir",
+  "speed": 1.0,
+  "lang": "en-us"
+ },
+ "series": null,
+ "lines": [
+  {
+   "text": "This traffic jam had no crash and no roadworks.",
+   "pose": "angry",
+   "prop": {
+    "kind": "car",
+    "water": [
+     0,
+     0
+    ]
+   },
+   "label": "PHANTOM JAM"
+  },
+  {
+   "text": "In 2008, scientists in Japan put twenty-two cars on a circular track.",
+   "pose": "point",
+   "prop": {
+    "kind": "icon",
+    "name": "map"
+   },
+   "label": "JAPAN · 2008"
+  },
+  {
+   "text": "The track was two hundred and thirty metres around.",
+   "pose": "explain",
+   "prop": {
+    "kind": "stamp",
+    "text": "230 M"
+   },
+   "label": "22 CARS · 230 METRES"
+  },
+  {
+   "text": "The drivers had one job: keep a steady thirty kilometres an hour.",
+   "pose": "explain",
+   "prop": {
+    "kind": "stamp",
+    "text": "30 KM/H"
+   }
+  },
+  {
+   "text": "There were no lights, no junctions, and nothing blocking the road.",
+   "pose": "point",
+   "prop": {
+    "kind": "icon",
+    "name": "check"
+   }
+  },
+  {
+   "text": "At first, traffic flowed smoothly.",
+   "pose": "cheer",
+   "prop": {
+    "kind": "car",
+    "water": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "text": "Then one driver changed speed, just a little.",
+   "pose": "think",
+   "prop": {
+    "kind": "car",
+    "water": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "text": "The car behind braked a bit. Then the next one braked, and the next.",
+   "pose": "shocked",
+   "prop": {
+    "kind": "stamp",
+    "text": "BRAKE"
+   }
+  },
+  {
+   "text": "Those tiny changes added up, and rolled backwards through the drivers like a wave.",
+   "pose": "explain",
+   "prop": {
+    "kind": "icon",
+    "name": "wind"
+   }
+  },
+  {
+   "text": "Soon, cars were coming to brief stops.",
+   "pose": "facepalm",
+   "prop": {
+    "kind": "stamp",
+    "text": "STOP"
+   }
+  },
+  {
+   "text": "A real traffic jam, caused by nothing but the drivers themselves.",
+   "pose": "pointUp",
+   "prop": {
+    "kind": "crowd",
+    "n": 4,
+    "pose": "shrug"
+   }
+  },
+  {
+   "text": "Physicist Yuki Sugiyama said their small jam behaves just like big ones on highways.",
+   "pose": "explain",
+   "prop": {
+    "kind": "icon",
+    "name": "bulb"
+   },
+   "label": "YUKI SUGIYAMA"
+  },
+  {
+   "text": "The key is how crowded the road is.",
+   "pose": "think",
+   "prop": {
+    "kind": "crowd",
+    "n": 5,
+    "pose": "stand"
+   }
+  },
+  {
+   "text": "Once traffic gets crowded enough, one gentle tap on the brakes can grow into a standstill.",
+   "pose": "shocked",
+   "prop": {
+    "kind": "crowd",
+    "n": 5,
+    "pose": "fall"
+   }
+  },
+  {
+   "text": "So next time you're stuck and see no crash ahead, you might be inside one of those waves.",
+   "pose": "shrug",
+   "prop": {
+    "kind": "car",
+    "water": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "text": "Next, in 1518 Strasbourg, people started dancing in the streets and couldn't stop. That's tomorrow's story.",
+   "pose": "think",
+   "prop": {
+    "kind": "crowd",
+    "n": 4,
+    "pose": "cheer"
+   },
+   "label": "TOMORROW"
+  }
+ ],
+ "day": 27
+}
