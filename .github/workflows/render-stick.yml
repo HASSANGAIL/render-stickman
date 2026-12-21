@@ -48,7 +48,10 @@ jobs:
           ID: ${{ matrix.id }}
         run: |
           start=$(date +%s)
-          node render-stick.mjs "$ID" --out "$GITHUB_WORKSPACE/out/$ID.mp4"
+          # optional videos/<id>/quality containing "4k": 2160x3840 at a fixed 40 Mb/s (fps comes from video.json)
+          if grep -qx '4k' "$GITHUB_WORKSPACE/videos/$ID/quality" 2>/dev/null; then Q="--scale 2 --bitrate 40M"; else Q=""; fi
+          node render-stick.mjs "$ID" --out "$GITHUB_WORKSPACE/out/$ID.mp4" $Q
+          ls -l "$GITHUB_WORKSPACE/out/$ID.mp4" | tee -a "$GITHUB_STEP_SUMMARY"
           echo "render_seconds=$(( $(date +%s) - start ))" | tee -a "$GITHUB_STEP_SUMMARY"
       - name: ffmpeg
         run: command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; }
@@ -57,6 +60,7 @@ jobs:
           ID: ${{ matrix.id }}
         run: |
           mkdir -p out/review
+          echo "full file: $(ffprobe -v error -select_streams v:0 -show_entries stream=width,height,r_frame_rate,bit_rate -of csv=p=0 "out/$ID.mp4")" | tee -a "$GITHUB_STEP_SUMMARY"
           ffmpeg -v error -y -i "out/$ID.mp4" -vf scale=720:-2 -c:v libx264 -preset veryfast -crf 26 -maxrate 2200k -bufsize 4400k \
             -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart "out/review/$ID-review.mp4"
           ls -l out/review | tee -a "$GITHUB_STEP_SUMMARY"

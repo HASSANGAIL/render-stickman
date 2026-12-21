@@ -49,9 +49,10 @@ const sway = (p: Pose, frame: number): Pose => ({
   lArm: p.lArm - Math.sin(frame / 20) * 1.5,
 });
 
+const BASE_FPS = 30;
+
 const Headline: React.FC<{text: string; local: number}> = ({text, local}) => {
-  const {fps} = useVideoConfig();
-  const s = spring({frame: local, fps, config: {damping: 14, stiffness: 160}});
+  const s = spring({frame: local, fps: BASE_FPS, config: {damping: 14, stiffness: 160}});
   return (
     <div
       style={{
@@ -87,13 +88,15 @@ const Headline: React.FC<{text: string; local: number}> = ({text, local}) => {
 };
 
 export const StickStory: React.FC<StickStoryProps> = ({video, timing, voiceFile}) => {
-  const frame = useCurrentFrame();
-  const {fps, durationInFrames} = useVideoConfig();
+  // Motion is authored at 30 fps: at 60 fps every frame count below runs on 30-fps time (same pace, twice the frames).
+  const {fps, durationInFrames: realDuration} = useVideoConfig();
+  const frame = (useCurrentFrame() * BASE_FPS) / fps;
+  const durationInFrames = (realDuration * BASE_FPS) / fps;
   const fontsReady = useVoxFonts();
   const lines = video.lines;
   const starts = useMemo(
-    () => lines.map((_, i) => Math.round((timing.lines[i]?.start ?? (i * timing.duration) / lines.length) * fps)),
-    [lines, timing, fps],
+    () => lines.map((_, i) => Math.round((timing.lines[i]?.start ?? (i * timing.duration) / lines.length) * BASE_FPS)),
+    [lines, timing],
   );
   const sp = useMemo(() => spans(starts, durationInFrames), [starts, durationInFrames]);
   const pages = useMemo(() => paginateTiming(timing, 5), [timing]);
@@ -103,7 +106,7 @@ export const StickStory: React.FC<StickStoryProps> = ({video, timing, voiceFile}
   const t = (frame - cur.from) / Math.max(1, cur.to - cur.from);
 
   // Is a word being spoken right now? (drives the mouth)
-  const sec = frame / fps;
+  const sec = frame / BASE_FPS;
   const tl = timing.lines[cur.i];
   const talking = !!tl?.words?.some((w) => sec >= w.start && sec < w.end);
 
@@ -115,7 +118,7 @@ export const StickStory: React.FC<StickStoryProps> = ({video, timing, voiceFile}
   // The prop pops in when it changes from the previous line.
   const prevProp = cur.i > 0 ? JSON.stringify(lines[cur.i - 1].prop ?? null) : 'start';
   const newProp = JSON.stringify(line.prop ?? null) !== prevProp;
-  const pop = newProp ? spring({frame: local, fps, config: {damping: 12, stiffness: 170}}) : 1;
+  const pop = newProp ? spring({frame: local, fps: BASE_FPS, config: {damping: 12, stiffness: 170}}) : 1;
 
   const split = line.prop?.kind === 'split' ? line.prop : null;
   const pose = pipPose(lines, sp, frame);
@@ -166,7 +169,7 @@ export const StickStory: React.FC<StickStoryProps> = ({video, timing, voiceFile}
             <g>
               {line.prop ? (
                 <g transform={`translate(${PROP.x} ${PROP.y}) scale(${PROP.s * pop})`}>
-                  <PropView prop={line.prop} local={local} t={t} fps={fps} />
+                  <PropView prop={line.prop} local={local} t={t} fps={BASE_FPS} />
                 </g>
               ) : null}
               {pose ? <StickFigure pose={sway(pose, frame)} x={PIP_X} y={GROUND} scale={0.95} frame={frame} talking={talking} /> : null}
@@ -225,7 +228,7 @@ export const StickStory: React.FC<StickStoryProps> = ({video, timing, voiceFile}
         const sfx = resolveSfx(l.sfx === undefined ? (changed && l.prop ? 'pop' : null) : l.sfx);
         if (!sfx) return null;
         return (
-          <Sequence key={'sfx' + s.i} name={`sfx ${sfx}`} from={s.from} layout="none">
+          <Sequence key={'sfx' + s.i} name={`sfx ${sfx}`} from={Math.round((s.from * fps) / BASE_FPS)} layout="none">
             <Html5Audio src={staticFile(`sfx/${sfx}.wav`)} volume={0.25} />
           </Sequence>
         );

@@ -28,6 +28,7 @@ const noVoice = flag('--no-voice');
 const concurrency = flag('--concurrency');
 const outArg = flag('--out');
 const scale = flag('--scale');
+const bitrate = flag('--bitrate'); // e.g. 40M: fixed video bitrate in place of --crf=18 (4K uploads)
 const id = args.find((a) => !a.startsWith('--'));
 const fail = (msg) => {
   console.error('render-stick: ' + msg);
@@ -94,6 +95,6 @@ if (still !== undefined) {
   mkdirSync(dirname(out), {recursive: true});
   // One tab per core, at most 8: the frames are cheap vector redraws, so cores are the limit.
   const n = concurrency && concurrency !== true ? concurrency : String(Math.max(1, Math.min(8, availableParallelism())));
-  run(['render', 'src/index.ts', 'StickStory', out, `--concurrency=${n}`, '--codec=h264', '--crf=18', ...common]);
+  run(['render', 'src/index.ts', 'StickStory', out, `--concurrency=${n}`, '--codec=h264', ...(bitrate && bitrate !== true ? [`--video-bitrate=${bitrate}`] : ['--crf=18']), ...common]);
   console.log(`rendered ${out} in ${((Date.now() - started) / 1000).toFixed(1)} s`);
 }
