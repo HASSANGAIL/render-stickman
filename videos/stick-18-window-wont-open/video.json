@@ -1,0 +1,172 @@
+{
+ "id": "stick-18-window-wont-open",
+ "kind": "stick",
+ "title": "Your Car Is Sinking and the Window Won't Open",
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "voice": {
+  "engine": "kokoro-v1.0",
+  "voice": "am_fenrir",
+  "speed": 1.0,
+  "lang": "en-us"
+ },
+ "series": null,
+ "lines": [
+  {
+   "text": "Your car is sinking. The window button does nothing.",
+   "pose": "shocked",
+   "prop": {
+    "kind": "car",
+    "water": [
+     0.3,
+     0.4
+    ]
+   }
+  },
+  {
+   "text": "General safety info from AAA, the American motoring club.",
+   "pose": "explain",
+   "prop": {
+    "kind": "icon",
+    "name": "check"
+   },
+   "label": "GENERAL SAFETY INFO"
+  },
+  {
+   "text": "Step one: everyone's seatbelt off, before you break anything.",
+   "pose": "explain",
+   "prop": {
+    "kind": "step",
+    "n": 1,
+    "text": "SEATBELT"
+   }
+  },
+  {
+   "text": "Once a window breaks, water rushes in much faster.",
+   "pose": "shocked",
+   "prop": {
+    "kind": "car",
+    "water": [
+     0.4,
+     0.5
+    ]
+   }
+  },
+  {
+   "text": "Step two: break a side window with an escape tool you keep within reach.",
+   "pose": "point",
+   "prop": {
+    "kind": "step",
+    "n": 2,
+    "text": "BREAK"
+   }
+  },
+  {
+   "text": "Aim near a corner, where the glass is weakest.",
+   "pose": "crouch",
+   "prop": {
+    "kind": "step",
+    "n": 2,
+    "text": "CORNER"
+   }
+  },
+  {
+   "text": "Here's the catch. Cars have two kinds of glass.",
+   "pose": "think",
+   "prop": {
+    "kind": "icon",
+    "name": "question"
+   }
+  },
+  {
+   "text": "Tempered glass breaks. Laminated glass is far tougher.",
+   "prop": {
+    "kind": "split",
+    "a": {
+     "label": "TEMPERED",
+     "pose": "cheer"
+    },
+    "b": {
+     "label": "LAMINATED",
+     "pose": "facepalm"
+    }
+   }
+  },
+  {
+   "text": "In AAA's tests, none of six escape tools could break laminated glass.",
+   "pose": "sad",
+   "prop": {
+    "kind": "stamp",
+    "text": "0 OF 6"
+   },
+   "label": "0 OF 6 TOOLS"
+  },
+  {
+   "text": "Windshields are laminated. So were front side windows on about a third of 2018 models.",
+   "pose": "explain",
+   "prop": {
+    "kind": "stamp",
+    "text": "LAMINATED"
+   },
+   "label": "ABOUT 33% · 2018 MODELS"
+  },
+  {
+   "text": "Check your car today: the bottom corner of each side window.",
+   "pose": "point",
+   "prop": {
+    "kind": "stamp",
+    "text": "TEMPERED"
+   },
+   "label": "CHECK THE CORNER"
+  },
+  {
+   "text": "It should say tempered or laminated. A tempered one is your way out.",
+   "pose": "pointUp",
+   "prop": {
+    "kind": "stamp",
+    "text": "TEMPERED"
+   }
+  },
+  {
+   "text": "No window opens? AAA's last resort: everyone to the air pocket, usually at the back.",
+   "pose": "hold",
+   "prop": {
+    "kind": "car",
+    "water": [
+     0.7,
+     0.85
+    ]
+   }
+  },
+  {
+   "text": "Once the air is gone, the pressure evens out, and a door can be opened.",
+   "pose": "explain",
+   "prop": {
+    "kind": "car",
+    "water": [
+     0.9,
+     1.0
+    ]
+   }
+  },
+  {
+   "text": "Other experts say don't wait. Get out as early as you can.",
+   "pose": "run",
+   "prop": {
+    "kind": "icon",
+    "name": "check"
+   }
+  },
+  {
+   "text": "Tomorrow, a different water danger: the current at the beach that pulls swimmers away from shore. That's tomorrow's story.",
+   "pose": "think",
+   "prop": {
+    "kind": "icon",
+    "name": "wind"
+   },
+   "label": "TOMORROW"
+  }
+ ],
+ "day": 18
+}

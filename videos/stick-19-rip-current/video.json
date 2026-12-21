@@ -1,0 +1,167 @@
+{
+ "id": "stick-19-rip-current",
+ "kind": "stick",
+ "title": "How to Escape a Rip Current",
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "voice": {
+  "engine": "kokoro-v1.0",
+  "voice": "am_fenrir",
+  "speed": 1.0,
+  "lang": "en-us"
+ },
+ "series": null,
+ "lines": [
+  {
+   "text": "The sea is pulling you away from the beach.",
+   "pose": "shocked",
+   "prop": {
+    "kind": "icon",
+    "name": "wind"
+   },
+   "label": "RIP CURRENT"
+  },
+  {
+   "text": "It's a rip current. It doesn't pull you under. It pulls you out.",
+   "pose": "point",
+   "prop": {
+    "kind": "icon",
+    "name": "wind",
+    "count": 2
+   }
+  },
+  {
+   "text": "General safety info from the US National Weather Service.",
+   "pose": "explain",
+   "prop": {
+    "kind": "icon",
+    "name": "check"
+   },
+   "label": "GENERAL SAFETY INFO"
+  },
+  {
+   "text": "Rip currents can travel as fast as eight feet per second.",
+   "pose": "run",
+   "prop": {
+    "kind": "timer",
+    "from": 0,
+    "to": 8,
+    "unit": "ft/s"
+   },
+   "label": "8 FEET PER SECOND"
+  },
+  {
+   "text": "Your instinct: swim straight back. That's the trap.",
+   "pose": "facepalm",
+   "prop": {
+    "kind": "stamp",
+    "text": "TRAP"
+   }
+  },
+  {
+   "text": "Fighting the current only wears you out.",
+   "pose": "sad",
+   "prop": {
+    "kind": "stamp",
+    "text": "DON'T FIGHT"
+   }
+  },
+  {
+   "text": "Step one: stay calm.",
+   "pose": "stand",
+   "prop": {
+    "kind": "step",
+    "n": 1,
+    "text": "CALM"
+   }
+  },
+  {
+   "text": "Step two: swim parallel to shore, left or right, out of the pull.",
+   "pose": "point",
+   "prop": {
+    "kind": "step",
+    "n": 2,
+    "text": "SIDEWAYS"
+   }
+  },
+  {
+   "text": "Then swim back at an angle, with the waves.",
+   "pose": "pointUp",
+   "prop": {
+    "kind": "step",
+    "n": 2,
+    "text": "ANGLE"
+   }
+  },
+  {
+   "text": "Not a strong swimmer? Flip on your back and float. Floating saves energy.",
+   "pose": "sit",
+   "prop": {
+    "kind": "stamp",
+    "text": "FLOAT"
+   }
+  },
+  {
+   "text": "Step three: face the shore, wave, and yell for help.",
+   "pose": "wave",
+   "prop": {
+    "kind": "step",
+    "n": 3,
+    "text": "WAVE"
+   }
+  },
+  {
+   "text": "The Weather Service puts it in four words: stay calm, wave, yell, float.",
+   "pose": "explain",
+   "prop": {
+    "kind": "letters",
+    "text": "CWYF"
+   }
+  },
+  {
+   "text": "And if someone else is caught? Don't go in after them.",
+   "pose": "angry",
+   "prop": {
+    "kind": "icon",
+    "name": "cross"
+   }
+  },
+  {
+   "text": "Get a lifeguard, throw them something that floats, then call for help.",
+   "pose": "point",
+   "prop": {
+    "kind": "icon",
+    "name": "phone"
+   }
+  },
+  {
+   "text": "Many rip current deaths happen to people trying to rescue someone.",
+   "pose": "sad",
+   "prop": {
+    "kind": "crowd",
+    "n": 2,
+    "pose": "sad"
+   }
+  },
+  {
+   "text": "In the US, rip currents kill over 100 beach-goers a year.",
+   "pose": "sad",
+   "prop": {
+    "kind": "stamp",
+    "text": "100+"
+   },
+   "label": "OVER 100 A YEAR"
+  },
+  {
+   "text": "Tomorrow, a famous 1961 experiment: ordinary people told to give painful shocks to a stranger. How far would they go? That's tomorrow's story.",
+   "pose": "think",
+   "prop": {
+    "kind": "icon",
+    "name": "question"
+   },
+   "label": "TOMORROW"
+  }
+ ],
+ "day": 19
+}

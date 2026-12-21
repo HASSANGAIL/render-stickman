@@ -1,0 +1,163 @@
+{
+ "id": "stick-06-capone",
+ "kind": "stick",
+ "title": "The Con Man Who Gave Al Capone His Money Back",
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "voice": {
+  "engine": "kokoro-v1.0",
+  "voice": "am_fenrir",
+  "speed": 1.0,
+  "lang": "en-us"
+ },
+ "series": null,
+ "lines": [
+  {
+   "text": "A con man borrowed fifty thousand dollars from Al Capone.",
+   "pose": "hold",
+   "prop": {
+    "kind": "icon",
+    "name": "money"
+   },
+   "label": "$50,000"
+  },
+  {
+   "text": "And then he gave every dollar back.",
+   "pose": [
+    "shocked",
+    "point"
+   ],
+   "prop": {
+    "kind": "icon",
+    "name": "money"
+   }
+  },
+  {
+   "text": "Yesterday, Victor Lustig sold the Eiffel Tower, twice, and ran to America.",
+   "pose": "wave",
+   "prop": {
+    "kind": "icon",
+    "name": "boat"
+   },
+   "label": "VICTOR LUSTIG"
+  },
+  {
+   "text": "There, he went to see the gangster Al Capone with a business offer.",
+   "pose": "walk",
+   "prop": {
+    "kind": "icon",
+    "name": "hat"
+   },
+   "label": "AL CAPONE"
+  },
+  {
+   "text": "Give me fifty thousand dollars, he said, and in two months I'll double it.",
+   "pose": "explain",
+   "prop": {
+    "kind": "timer",
+    "from": 0,
+    "to": 2,
+    "unit": "months"
+   }
+  },
+  {
+   "text": "Capone handed it over.",
+   "pose": "think",
+   "prop": {
+    "kind": "icon",
+    "name": "money"
+   }
+  },
+  {
+   "text": "Lustig put the money in a safe deposit box, and he never touched it.",
+   "pose": "crouch",
+   "prop": {
+    "kind": "stamp",
+    "text": "LOCKED"
+   }
+  },
+  {
+   "text": "Then two months passed.",
+   "pose": "sit",
+   "prop": {
+    "kind": "timer",
+    "from": 0,
+    "to": 2,
+    "unit": "months"
+   }
+  },
+  {
+   "text": "Then Lustig came back with all fifty thousand.",
+   "pose": "sad",
+   "prop": {
+    "kind": "icon",
+    "name": "money"
+   }
+  },
+  {
+   "text": "The deal fell through, he said. I'm sorry. Here is all your money.",
+   "pose": "shrug",
+   "prop": {
+    "kind": "stamp",
+    "text": "SORRY"
+   }
+  },
+  {
+   "text": "Capone was amazed. A crook who returns money? This man must be honest.",
+   "pose": [
+    "shocked",
+    "laugh"
+   ],
+   "prop": {
+    "kind": "crowd",
+    "n": 1,
+    "pose": "shocked"
+   }
+  },
+  {
+   "text": "So when Lustig said he was broke, Capone gave him five thousand dollars, by most accounts.",
+   "pose": "cheer",
+   "prop": {
+    "kind": "icon",
+    "name": "money"
+   },
+   "label": "$5,000"
+  },
+  {
+   "text": "That was the plan all along. Lustig never meant to use the money. He wanted Capone's trust.",
+   "pose": "pointUp",
+   "prop": {
+    "kind": "stamp",
+    "text": "TRUST"
+   }
+  },
+  {
+   "text": "He took nothing, and walked away paid.",
+   "pose": "laugh",
+   "prop": {
+    "kind": "icon",
+    "name": "check"
+   }
+  },
+  {
+   "text": "Years later, he was caught counterfeiting money and sent to Alcatraz.",
+   "pose": "sad",
+   "prop": {
+    "kind": "icon",
+    "name": "bars-jail"
+   },
+   "label": "ALCATRAZ"
+  },
+  {
+   "text": "Tomorrow, an army that fooled the enemy with rubber tanks and loudspeakers, and it was real. That's tomorrow's story.",
+   "pose": "think",
+   "prop": {
+    "kind": "icon",
+    "name": "radar"
+   },
+   "label": "TOMORROW"
+  }
+ ],
+ "day": 6
+}

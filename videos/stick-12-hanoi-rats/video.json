@@ -1,0 +1,164 @@
+{
+ "id": "stick-12-hanoi-rats",
+ "kind": "stick",
+ "title": "The City That Paid for Rat Tails",
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "voice": {
+  "engine": "kokoro-v1.0",
+  "voice": "am_fenrir",
+  "speed": 1.0,
+  "lang": "en-us"
+ },
+ "series": null,
+ "lines": [
+  {
+   "text": "In 1902, a city paid one cent per rat tail.",
+   "pose": "hold",
+   "prop": {
+    "kind": "icon",
+    "name": "money"
+   },
+   "label": "HANOI · 1902"
+  },
+  {
+   "text": "This was Hanoi, then ruled by France.",
+   "pose": "point",
+   "prop": {
+    "kind": "icon",
+    "name": "map"
+   }
+  },
+  {
+   "text": "The French had built new sewers under the city. Rats moved in.",
+   "pose": "facepalm",
+   "prop": {
+    "kind": "stamp",
+    "text": "SEWERS"
+   }
+  },
+  {
+   "text": "And rats can carry the fleas that spread plague.",
+   "pose": "shocked",
+   "prop": {
+    "kind": "icon",
+    "name": "cross"
+   }
+  },
+  {
+   "text": "So the city hired hunters to go down into the sewers.",
+   "pose": "crouch",
+   "prop": {
+    "kind": "crowd",
+    "n": 4,
+    "pose": "crouch"
+   }
+  },
+  {
+   "text": "On one day in June, they killed more than twenty thousand rats.",
+   "pose": "cheer",
+   "prop": {
+    "kind": "stamp",
+    "text": "20,112"
+   },
+   "label": "20,112 IN ONE DAY"
+  },
+  {
+   "text": "Not enough. So the city offered everyone a reward.",
+   "pose": "explain",
+   "prop": {
+    "kind": "icon",
+    "name": "money"
+   }
+  },
+  {
+   "text": "One cent per rat. To prove it, you just brought in the tail.",
+   "pose": "pointUp",
+   "prop": {
+    "kind": "stamp",
+    "text": "1 CENT"
+   },
+   "label": "ONE CENT PER TAIL"
+  },
+  {
+   "text": "Then officials noticed something strange.",
+   "pose": "think",
+   "prop": {
+    "kind": "icon",
+    "name": "question"
+   }
+  },
+  {
+   "text": "Healthy rats running around with no tails.",
+   "pose": "shocked",
+   "prop": {
+    "kind": "stamp",
+    "text": "NO TAIL"
+   },
+   "label": "NO TAILS"
+  },
+  {
+   "text": "People were catching rats, cutting off the tails, and letting them go.",
+   "pose": "facepalm",
+   "prop": {
+    "kind": "crowd",
+    "n": 3,
+    "pose": "laugh"
+   }
+  },
+  {
+   "text": "A free rat can have babies. And babies grow new tails.",
+   "pose": "explain",
+   "prop": {
+    "kind": "icon",
+    "name": "money",
+    "count": 3
+   }
+  },
+  {
+   "text": "Others brought rats in from outside.",
+   "pose": "walk",
+   "prop": {
+    "kind": "icon",
+    "name": "map"
+   }
+  },
+  {
+   "text": "And inspectors found rat farms outside Hanoi, breeding rats for their tails.",
+   "pose": "shocked",
+   "prop": {
+    "kind": "stamp",
+    "text": "RAT FARM"
+   },
+   "label": "RAT FARMS"
+  },
+  {
+   "text": "The city cancelled the reward. It had made the rat problem worse.",
+   "pose": "sad",
+   "prop": {
+    "kind": "stamp",
+    "text": "CANCELLED",
+    "strike": "REWARD"
+   }
+  },
+  {
+   "text": "Pay people for a thing, and some will find a way to make more of it.",
+   "pose": "pointUp",
+   "prop": {
+    "kind": "icon",
+    "name": "bulb"
+   }
+  },
+  {
+   "text": "Tomorrow, a wildfire is racing toward a town, and the firefighters do something that looks crazy: they light another fire. That's tomorrow's story.",
+   "pose": "think",
+   "prop": {
+    "kind": "fire",
+    "mode": "small"
+   },
+   "label": "TOMORROW"
+  }
+ ],
+ "day": 12
+}

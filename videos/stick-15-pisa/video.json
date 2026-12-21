@@ -1,0 +1,161 @@
+{
+ "id": "stick-15-pisa",
+ "kind": "stick",
+ "title": "How Engineers Stopped the Leaning Tower From Falling",
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "voice": {
+  "engine": "kokoro-v1.0",
+  "voice": "am_fenrir",
+  "speed": 1.0,
+  "lang": "en-us"
+ },
+ "series": null,
+ "lines": [
+  {
+   "text": "In 1990, the Leaning Tower of Pisa was nearly falling.",
+   "pose": "shocked",
+   "prop": {
+    "kind": "icon",
+    "name": "map"
+   },
+   "label": "PISA · 1990"
+  },
+  {
+   "text": "Its tilt had reached five and a half degrees.",
+   "pose": "point",
+   "prop": {
+    "kind": "stamp",
+    "text": "5.5 DEGREES"
+   },
+   "label": "5.5 DEGREES"
+  },
+  {
+   "text": "Engineers said it was very close to toppling. So Italy closed it.",
+   "pose": "sad",
+   "prop": {
+    "kind": "stamp",
+    "text": "CLOSED"
+   }
+  },
+  {
+   "text": "Why does it lean? Soft ground, and a foundation only three metres deep.",
+   "pose": "explain",
+   "prop": {
+    "kind": "stamp",
+    "text": "SOFT SOIL"
+   }
+  },
+  {
+   "text": "First, engineers stacked lead weights on the high side, the north side.",
+   "pose": "hold",
+   "prop": {
+    "kind": "stamp",
+    "text": "LEAD"
+   },
+   "label": "900 TONNES OF LEAD"
+  },
+  {
+   "text": "That held it. Then came the clever part.",
+   "pose": "think",
+   "prop": {
+    "kind": "icon",
+    "name": "bulb"
+   }
+  },
+  {
+   "text": "They didn't push the tower. They took dirt away.",
+   "pose": [
+    "shocked",
+    "laugh"
+   ],
+   "prop": {
+    "kind": "icon",
+    "name": "question"
+   }
+  },
+  {
+   "text": "From under the north side, they slowly pulled out soil, about 120 litres a day.",
+   "pose": "crouch",
+   "prop": {
+    "kind": "step",
+    "n": 1,
+    "text": "DIG"
+   }
+  },
+  {
+   "text": "The ground there settled a little. And the tower leaned back with it.",
+   "pose": "explain",
+   "prop": {
+    "kind": "step",
+    "n": 2,
+    "text": "SETTLE"
+   }
+  },
+  {
+   "text": "In total, about 38 cubic metres of soil came out.",
+   "pose": "point",
+   "prop": {
+    "kind": "stamp",
+    "text": "38 CU M"
+   },
+   "label": "38 CUBIC METRES"
+  },
+  {
+   "text": "The tower moved back about 45 centimetres.",
+   "pose": "cheer",
+   "prop": {
+    "kind": "stamp",
+    "text": "45 CM"
+   }
+  },
+  {
+   "text": "That's the lean it had back in 1838.",
+   "pose": "explain",
+   "prop": {
+    "kind": "timer",
+    "from": 1990,
+    "to": 1838
+   }
+  },
+  {
+   "text": "The goal was never to make it straight. Just half a degree back.",
+   "pose": "laugh",
+   "prop": {
+    "kind": "icon",
+    "name": "check"
+   }
+  },
+  {
+   "text": "It reopened in December 2001.",
+   "pose": "cheer",
+   "prop": {
+    "kind": "stamp",
+    "text": "OPEN",
+    "strike": "CLOSED"
+   },
+   "label": "DECEMBER 2001"
+  },
+  {
+   "text": "In 2008, engineers said it would stay stable for at least 200 years.",
+   "pose": "pointUp",
+   "prop": {
+    "kind": "timer",
+    "from": 0,
+    "to": 200,
+    "unit": "years"
+   }
+  },
+  {
+   "text": "Tomorrow, another Italian city on soft mud: Venice, standing on wooden posts for centuries. Why haven't they rotted? That's tomorrow's story.",
+   "pose": "think",
+   "prop": {
+    "kind": "icon",
+    "name": "boat"
+   },
+   "label": "TOMORROW"
+  }
+ ],
+ "day": 15
+}

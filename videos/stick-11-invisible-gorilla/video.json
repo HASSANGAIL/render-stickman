@@ -1,0 +1,154 @@
+{
+ "id": "stick-11-invisible-gorilla",
+ "kind": "stick",
+ "title": "Half of Them Missed the Gorilla",
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "voice": {
+  "engine": "kokoro-v1.0",
+  "voice": "am_fenrir",
+  "speed": 1.0,
+  "lang": "en-us"
+ },
+ "series": null,
+ "lines": [
+  {
+   "text": "A gorilla walks through a basketball game. Half miss it.",
+   "pose": "shocked",
+   "prop": {
+    "kind": "crowd",
+    "n": 3,
+    "pose": "run"
+   },
+   "label": "THE INVISIBLE GORILLA"
+  },
+  {
+   "text": "Sounds impossible. It happened in a real experiment.",
+   "pose": [
+    "laugh",
+    "shrug"
+   ],
+   "prop": {
+    "kind": "icon",
+    "name": "question"
+   }
+  },
+  {
+   "text": "In the late 1990s, psychologists Daniel Simons and Christopher Chabris filmed a short video.",
+   "pose": "explain",
+   "prop": {
+    "kind": "icon",
+    "name": "phone"
+   },
+   "label": "LATE 1990S"
+  },
+  {
+   "text": "Players in white shirts and players in black shirts pass basketballs.",
+   "prop": {
+    "kind": "split",
+    "a": {
+     "label": "WHITE",
+     "pose": "run"
+    },
+    "b": {
+     "label": "BLACK",
+     "pose": "run"
+    }
+   }
+  },
+  {
+   "text": "Viewers had one job: count the passes made by the white team.",
+   "pose": "hold",
+   "prop": {
+    "kind": "step",
+    "n": 1,
+    "text": "COUNT"
+   }
+  },
+  {
+   "text": "About thirty seconds in, a person in a gorilla suit walks into the middle of the game.",
+   "pose": "walk",
+   "prop": {
+    "kind": "crowd",
+    "n": 3,
+    "pose": "run"
+   }
+  },
+  {
+   "text": "It stops, thumps its chest, and walks off.",
+   "pose": [
+    "angry",
+    "walk"
+   ],
+   "prop": {
+    "kind": "stamp",
+    "text": "GORILLA"
+   }
+  },
+  {
+   "text": "It's on screen for nearly nine seconds.",
+   "pose": "point",
+   "prop": {
+    "kind": "timer",
+    "from": 0,
+    "to": 9,
+    "unit": "sec"
+   },
+   "label": "NEARLY 9 SECONDS"
+  },
+  {
+   "text": "Then the viewers were asked: did you see anything unusual?",
+   "pose": "think",
+   "prop": {
+    "kind": "icon",
+    "name": "question"
+   }
+  },
+  {
+   "text": "About half had not seen the gorilla at all.",
+   "pose": "facepalm",
+   "prop": {
+    "kind": "stamp",
+    "text": "MISSED"
+   },
+   "label": "HALF MISSED IT"
+  },
+  {
+   "text": "It's called inattentional blindness. When your attention is busy, your eyes can look right at something and your mind never sees it.",
+   "pose": "explain",
+   "prop": {
+    "kind": "stamp",
+    "text": "BLINDNESS"
+   }
+  },
+  {
+   "text": "In a later test, people jogging behind someone ran past a staged fight. Over forty percent missed it in daylight.",
+   "pose": "run",
+   "prop": {
+    "kind": "crowd",
+    "n": 2,
+    "pose": "angry"
+   },
+   "label": "40% MISSED A FIGHT"
+  },
+  {
+   "text": "That's why you can't trust yourself to notice everything while you look at a phone.",
+   "pose": "point",
+   "prop": {
+    "kind": "icon",
+    "name": "phone"
+   }
+  },
+  {
+   "text": "Tomorrow, the time Hanoi paid people to catch rats, and the plan backfired in a way nobody expected. That's tomorrow's story.",
+   "pose": "think",
+   "prop": {
+    "kind": "icon",
+    "name": "money"
+   },
+   "label": "TOMORROW"
+  }
+ ],
+ "day": 11
+}

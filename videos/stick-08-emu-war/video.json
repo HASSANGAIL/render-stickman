@@ -1,0 +1,166 @@
+{
+ "id": "stick-08-emu-war",
+ "kind": "stick",
+ "title": "Australia Went to War With Emus. The Emus Won.",
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "voice": {
+  "engine": "kokoro-v1.0",
+  "voice": "am_fenrir",
+  "speed": 1.0,
+  "lang": "en-us"
+ },
+ "series": null,
+ "lines": [
+  {
+   "text": "In 1932, Australia sent soldiers with machine guns against birds.",
+   "pose": "shocked",
+   "prop": {
+    "kind": "crowd",
+    "n": 5,
+    "pose": "run"
+   },
+   "label": "1932 · AUSTRALIA"
+  },
+  {
+   "text": "And the birds won.",
+   "pose": [
+    "laugh",
+    "facepalm"
+   ],
+   "prop": {
+    "kind": "stamp",
+    "text": "EMUS WIN"
+   }
+  },
+  {
+   "text": "After World War One, many soldiers were given farmland in Western Australia.",
+   "pose": "explain",
+   "prop": {
+    "kind": "icon",
+    "name": "map"
+   },
+   "label": "WESTERN AUSTRALIA"
+  },
+  {
+   "text": "They grew wheat. Then about twenty thousand emus arrived.",
+   "pose": "point",
+   "prop": {
+    "kind": "crowd",
+    "n": 5,
+    "pose": "walk"
+   },
+   "label": "ABOUT 20,000 EMUS"
+  },
+  {
+   "text": "The giant birds ate the crops and broke the fences.",
+   "pose": "angry",
+   "prop": {
+    "kind": "icon",
+    "name": "cross"
+   }
+  },
+  {
+   "text": "So the farmers asked the government for machine guns.",
+   "pose": "explain",
+   "prop": {
+    "kind": "stamp",
+    "text": "HELP!"
+   }
+  },
+  {
+   "text": "It sent Major Meredith, two machine guns and ten thousand rounds of ammunition.",
+   "pose": "hold",
+   "prop": {
+    "kind": "stamp",
+    "text": "10,000"
+   },
+   "label": "MAJOR MEREDITH"
+  },
+  {
+   "text": "On day one, the emus stayed out of range.",
+   "pose": "shrug",
+   "prop": {
+    "kind": "crowd",
+    "n": 4,
+    "pose": "run"
+   }
+  },
+  {
+   "text": "When the men tried to herd them into a trap, the flock split into small groups.",
+   "pose": "facepalm",
+   "prop": {
+    "kind": "crowd",
+    "n": 3,
+    "pose": "run"
+   }
+  },
+  {
+   "text": "Two days later, a gun jammed after only twelve birds.",
+   "pose": "angry",
+   "prop": {
+    "kind": "stamp",
+    "text": "JAMMED"
+   }
+  },
+  {
+   "text": "After bad press, the soldiers were pulled out within a week.",
+   "pose": "sad",
+   "prop": {
+    "kind": "icon",
+    "name": "newspaper"
+   }
+  },
+  {
+   "text": "Then they came back, and kept trying until December.",
+   "pose": "run",
+   "prop": {
+    "kind": "stamp",
+    "text": "ROUND TWO"
+   }
+  },
+  {
+   "text": "Meredith said the emus could face machine guns with the invulnerability of tanks.",
+   "pose": "explain",
+   "prop": {
+    "kind": "stamp",
+    "text": "TANKS"
+   }
+  },
+  {
+   "text": "He reported nine hundred eighty six kills, using nearly ten thousand rounds. Historians doubt even that.",
+   "pose": "think",
+   "prop": {
+    "kind": "bars",
+    "a": {
+     "label": "ROUNDS",
+     "value": 9860
+    },
+    "b": {
+     "label": "KILLS",
+     "value": 986
+    },
+    "unit": ""
+   }
+  },
+  {
+   "text": "Later, when farmers asked for soldiers again, the answer was no.",
+   "pose": "shrug",
+   "prop": {
+    "kind": "icon",
+    "name": "cross"
+   }
+  },
+  {
+   "text": "Tomorrow, the marshmallow test: a kid, one marshmallow, and a choice. That's tomorrow's story.",
+   "pose": "think",
+   "prop": {
+    "kind": "marshmallow",
+    "count": 1
+   },
+   "label": "TOMORROW"
+  }
+ ],
+ "day": 8
+}

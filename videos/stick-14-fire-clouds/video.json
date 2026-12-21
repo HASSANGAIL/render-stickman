@@ -1,0 +1,158 @@
+{
+ "id": "stick-14-fire-clouds",
+ "kind": "stick",
+ "title": "When a Wildfire Makes Its Own Thunderstorm",
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "voice": {
+  "engine": "kokoro-v1.0",
+  "voice": "am_fenrir",
+  "speed": 1.0,
+  "lang": "en-us"
+ },
+ "series": null,
+ "lines": [
+  {
+   "text": "This thunderstorm cloud was made by a wildfire.",
+   "pose": "shocked",
+   "prop": {
+    "kind": "icon",
+    "name": "cloud"
+   },
+   "label": "FIRE CLOUD"
+  },
+  {
+   "text": "Not by the weather. By the fire itself.",
+   "pose": "point",
+   "prop": {
+    "kind": "fire",
+    "mode": "wall"
+   }
+  },
+  {
+   "text": "Scientists call it a pyrocumulonimbus. Let's just say fire cloud.",
+   "pose": "laugh",
+   "prop": {
+    "kind": "stamp",
+    "text": "FIRE CLOUD"
+   },
+   "label": "PYROCUMULONIMBUS"
+  },
+  {
+   "text": "It starts with heat. A huge fire pushes hot air and smoke straight up.",
+   "pose": "pointUp",
+   "prop": {
+    "kind": "fire",
+    "mode": "wall"
+   }
+  },
+  {
+   "text": "As it rises, the air cools, and its water turns into cloud.",
+   "pose": "explain",
+   "prop": {
+    "kind": "icon",
+    "name": "cloud"
+   }
+  },
+  {
+   "text": "That gives off more heat, so the cloud keeps climbing.",
+   "pose": "pointUp",
+   "prop": {
+    "kind": "icon",
+    "name": "cloud",
+    "count": 2
+   }
+  },
+  {
+   "text": "Some push smoke all the way into the stratosphere.",
+   "pose": "shocked",
+   "prop": {
+    "kind": "icon",
+    "name": "cloud",
+    "count": 3
+   },
+   "label": "INTO THE STRATOSPHERE"
+  },
+  {
+   "text": "Up high, ice crashes around inside it and builds up electric charge.",
+   "pose": "think",
+   "prop": {
+    "kind": "icon",
+    "name": "bulb"
+   }
+  },
+  {
+   "text": "And then comes lightning.",
+   "pose": [
+    "shocked",
+    "fall"
+   ],
+   "prop": {
+    "kind": "icon",
+    "name": "cloud",
+    "count": 3
+   }
+  },
+  {
+   "text": "In Canada in 2016, its lightning started fires about 22 miles ahead of the main fire.",
+   "pose": "point",
+   "prop": {
+    "kind": "icon",
+    "name": "map"
+   },
+   "label": "CANADA · 2016"
+  },
+  {
+   "text": "In Australia, it once started a fire 100 kilometres from the fire front.",
+   "pose": "shocked",
+   "prop": {
+    "kind": "fire",
+    "mode": "small"
+   },
+   "label": "100 KM AWAY"
+  },
+  {
+   "text": "It also sucks in air from every side, so winds suddenly shift.",
+   "pose": "explain",
+   "prop": {
+    "kind": "icon",
+    "name": "wind"
+   }
+  },
+  {
+   "text": "Then sudden downdrafts can hit the ground and push the fire any direction.",
+   "pose": "run",
+   "prop": {
+    "kind": "fire",
+    "mode": "wall"
+   }
+  },
+  {
+   "text": "Australia's weather service says these clouds are hard to forecast.",
+   "pose": "facepalm",
+   "prop": {
+    "kind": "icon",
+    "name": "question"
+   }
+  },
+  {
+   "text": "A fire you can't predict is a fire you can't plan for.",
+   "pose": "sad",
+   "prop": {
+    "kind": "town",
+    "fire": true
+   }
+  },
+  {
+   "text": "Tomorrow, something slower: a famous tower in Italy that was close to falling over, and the engineers who stopped it. That's tomorrow's story.",
+   "pose": "think",
+   "prop": {
+    "kind": "icon",
+    "name": "map"
+   },
+   "label": "TOMORROW"
+  }
+ ],
+ "day": 14
+}

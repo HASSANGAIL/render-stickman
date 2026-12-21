@@ -1,0 +1,170 @@
+{
+ "id": "stick-04-asch",
+ "kind": "stick",
+ "title": "Most People Picked the Wrong Line",
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "voice": {
+  "engine": "kokoro-v1.0",
+  "voice": "am_fenrir",
+  "speed": 1.0,
+  "lang": "en-us"
+ },
+ "series": null,
+ "lines": [
+  {
+   "text": "Which line matches? A child could answer this.",
+   "pose": "point",
+   "prop": {
+    "kind": "letters",
+    "text": "ABC"
+   },
+   "label": "THE LINE TEST"
+  },
+  {
+   "text": "Yet in this test, most people got it wrong at least once.",
+   "pose": "shocked",
+   "prop": {
+    "kind": "icon",
+    "name": "question"
+   }
+  },
+  {
+   "text": "In 1951, psychologist Solomon Asch invited students to a vision test.",
+   "pose": "explain",
+   "prop": {
+    "kind": "icon",
+    "name": "bulb"
+   },
+   "label": "1951 · SOLOMON ASCH"
+  },
+  {
+   "text": "One line, three choices. Which one is the same length?",
+   "pose": "point",
+   "prop": {
+    "kind": "letters",
+    "text": "ABC"
+   }
+  },
+  {
+   "text": "The catch: each student sat with seven others, all secretly working for Asch.",
+   "pose": "think",
+   "prop": {
+    "kind": "crowd",
+    "n": 5,
+    "pose": "stand"
+   },
+   "label": "SEVEN ACTORS"
+  },
+  {
+   "text": "Everyone answered out loud, and the real student went second to last.",
+   "pose": "explain",
+   "prop": {
+    "kind": "crowd",
+    "n": 5,
+    "pose": "point"
+   }
+  },
+  {
+   "text": "On most rounds, the actors all gave the same wrong answer, on purpose.",
+   "pose": "shocked",
+   "prop": {
+    "kind": "crowd",
+    "n": 5,
+    "pose": "point"
+   }
+  },
+  {
+   "text": "Alone, people almost never got it wrong. Less than one percent of the time.",
+   "pose": "explain",
+   "prop": {
+    "kind": "icon",
+    "name": "check"
+   },
+   "label": "ALONE: UNDER 1%"
+  },
+  {
+   "text": "With the group, about a third of answers followed the wrong one.",
+   "pose": "facepalm",
+   "prop": {
+    "kind": "bars",
+    "a": {
+     "label": "ALONE",
+     "value": 1
+    },
+    "b": {
+     "label": "GROUP",
+     "value": 32
+    },
+    "unit": "%"
+   }
+  },
+  {
+   "text": "About three out of four people gave in at least once.",
+   "pose": "sad",
+   "prop": {
+    "kind": "stamp",
+    "text": "75%"
+   },
+   "label": "75% AT LEAST ONCE"
+  },
+  {
+   "text": "Only one in four never gave in.",
+   "pose": "cheer",
+   "prop": {
+    "kind": "crowd",
+    "n": 1,
+    "pose": "cheer"
+   }
+  },
+  {
+   "text": "Many later said they knew the group was wrong, but didn't want to look stupid.",
+   "pose": "facepalm",
+   "prop": {
+    "kind": "stamp",
+    "text": "STUPID?"
+   }
+  },
+  {
+   "text": "A few truly began to doubt their own eyes.",
+   "pose": "think",
+   "prop": {
+    "kind": "icon",
+    "name": "question"
+   }
+  },
+  {
+   "text": "Then Asch added one honest actor, who always gave the right answer.",
+   "prop": {
+    "kind": "split",
+    "a": {
+     "label": "GROUP",
+     "pose": "point"
+    },
+    "b": {
+     "label": "ALLY",
+     "pose": "wave"
+    }
+   }
+  },
+  {
+   "text": "Going along dropped to just five percent. One ally was enough.",
+   "pose": "cheer",
+   "prop": {
+    "kind": "stamp",
+    "text": "ALLY"
+   }
+  },
+  {
+   "text": "A man who sold a famous landmark he didn't own, and buyers who believed him. That's tomorrow's story.",
+   "pose": "think",
+   "prop": {
+    "kind": "icon",
+    "name": "money"
+   },
+   "label": "TOMORROW"
+  }
+ ],
+ "day": 4
+}

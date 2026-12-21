@@ -1,0 +1,165 @@
+{
+ "id": "stick-07-ghost-army",
+ "kind": "stick",
+ "title": "The Army Made of Rubber Tanks",
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "voice": {
+  "engine": "kokoro-v1.0",
+  "voice": "am_fenrir",
+  "speed": 1.0,
+  "lang": "en-us"
+ },
+ "series": null,
+ "lines": [
+  {
+   "text": "This tank is made of rubber. It's full of air.",
+   "pose": "hold",
+   "prop": {
+    "kind": "stamp",
+    "text": "RUBBER"
+   },
+   "label": "WORLD WAR TWO"
+  },
+  {
+   "text": "And it helped fool the German army.",
+   "pose": [
+    "laugh",
+    "point"
+   ],
+   "prop": {
+    "kind": "icon",
+    "name": "map"
+   }
+  },
+  {
+   "text": "The United States formed a secret unit of about eleven hundred men.",
+   "pose": "explain",
+   "prop": {
+    "kind": "crowd",
+    "n": 5,
+    "pose": "stand"
+   },
+   "label": "ABOUT 1,100 MEN"
+  },
+  {
+   "text": "Many were artists. One, Bill Blass, became a famous fashion designer.",
+   "pose": "point",
+   "prop": {
+    "kind": "icon",
+    "name": "crayons"
+   }
+  },
+  {
+   "text": "Their job was to pretend to be a much bigger army. People called them the Ghost Army.",
+   "pose": "explain",
+   "prop": {
+    "kind": "stamp",
+    "text": "GHOST ARMY"
+   },
+   "label": "THE GHOST ARMY"
+  },
+  {
+   "text": "They inflated rubber tanks, trucks and planes, painted to fool spy planes above.",
+   "pose": "crouch",
+   "prop": {
+    "kind": "icon",
+    "name": "plane"
+   }
+  },
+  {
+   "text": "Giant speakers played recorded sounds of troops and tanks on the move.",
+   "pose": "pointUp",
+   "prop": {
+    "kind": "icon",
+    "name": "radar"
+   }
+  },
+  {
+   "text": "Some could be heard fifteen miles away.",
+   "pose": "shocked",
+   "prop": {
+    "kind": "icon",
+    "name": "map"
+   }
+  },
+  {
+   "text": "Radio operators sent fake messages, copying the style of real operators.",
+   "pose": "explain",
+   "prop": {
+    "kind": "icon",
+    "name": "phone"
+   }
+  },
+  {
+   "text": "They even sewed fake patches on their uniforms, to look like other divisions.",
+   "pose": "laugh",
+   "prop": {
+    "kind": "icon",
+    "name": "hat"
+   }
+  },
+  {
+   "text": "In March 1945, before a big river crossing, they set up south of the real spot.",
+   "pose": "point",
+   "prop": {
+    "kind": "icon",
+    "name": "map"
+   },
+   "label": "MARCH 1945"
+  },
+  {
+   "text": "They inflated six hundred dummies and pretended to be two divisions, about forty thousand troops.",
+   "pose": "cheer",
+   "prop": {
+    "kind": "crowd",
+    "n": 5,
+    "pose": "cheer"
+   }
+  },
+  {
+   "text": "The real army crossed the Rhine with little resistance.",
+   "pose": "cheer",
+   "prop": {
+    "kind": "icon",
+    "name": "check"
+   }
+  },
+  {
+   "text": "Military estimates credit the unit with saving fifteen to thirty thousand American lives.",
+   "pose": "explain",
+   "prop": {
+    "kind": "bars",
+    "a": {
+     "label": "LOW",
+     "value": 15
+    },
+    "b": {
+     "label": "HIGH",
+     "value": 30
+    },
+    "unit": "k lives"
+   }
+  },
+  {
+   "text": "And it all stayed secret until 1996.",
+   "pose": "think",
+   "prop": {
+    "kind": "stamp",
+    "text": "SECRET"
+   },
+   "label": "SECRET UNTIL 1996"
+  },
+  {
+   "text": "Australia once sent soldiers with machine guns against birds. That's tomorrow's story.",
+   "pose": "think",
+   "prop": {
+    "kind": "icon",
+    "name": "question"
+   },
+   "label": "TOMORROW"
+  }
+ ],
+ "day": 7
+}

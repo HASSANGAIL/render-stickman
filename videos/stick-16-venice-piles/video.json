@@ -1,0 +1,160 @@
+{
+ "id": "stick-16-venice-piles",
+ "kind": "stick",
+ "title": "Venice Stands on Wood That Hasn't Rotted",
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "voice": {
+  "engine": "kokoro-v1.0",
+  "voice": "am_fenrir",
+  "speed": 1.0,
+  "lang": "en-us"
+ },
+ "series": null,
+ "lines": [
+  {
+   "text": "Venice stands on a forest, upside down.",
+   "pose": "point",
+   "prop": {
+    "kind": "icon",
+    "name": "boat"
+   },
+   "label": "VENICE"
+  },
+  {
+   "text": "Under the city, tree trunks were hammered deep into lagoon mud.",
+   "pose": "crouch",
+   "prop": {
+    "kind": "step",
+    "n": 1,
+    "text": "WOOD"
+   }
+  },
+  {
+   "text": "The Rialto Bridge alone sits on about fourteen thousand of them.",
+   "pose": "shocked",
+   "prop": {
+    "kind": "stamp",
+    "text": "14,000"
+   },
+   "label": "14,000 POSTS"
+  },
+  {
+   "text": "Wood and water. That sounds like a recipe for rot.",
+   "pose": "shrug",
+   "prop": {
+    "kind": "icon",
+    "name": "question"
+   }
+  },
+  {
+   "text": "Yet one bell tower was built on alder posts in 1440, and it's still standing.",
+   "pose": "pointUp",
+   "prop": {
+    "kind": "timer",
+    "from": 1440,
+    "to": 2026
+   },
+   "label": "BUILT 1440"
+  },
+  {
+   "text": "So what's the secret? The mud.",
+   "pose": "think",
+   "prop": {
+    "kind": "stamp",
+    "text": "MUD"
+   }
+  },
+  {
+   "text": "The posts sit completely underwater, sealed in thick lagoon mud.",
+   "pose": "explain",
+   "prop": {
+    "kind": "stamp",
+    "text": "MUD"
+   }
+  },
+  {
+   "text": "Down there, there's no oxygen.",
+   "pose": "point",
+   "prop": {
+    "kind": "stamp",
+    "text": "NO OXYGEN"
+   },
+   "label": "NO OXYGEN"
+  },
+  {
+   "text": "Fungi and insects, the things that eat wood, need oxygen. So they can't do their job.",
+   "pose": "laugh",
+   "prop": {
+    "kind": "stamp",
+    "text": "NO FUNGI"
+   }
+  },
+  {
+   "text": "And the posts don't reach rock. Packed tightly, about nine to a square metre, they grip the mud.",
+   "pose": "explain",
+   "prop": {
+    "kind": "crowd",
+    "n": 5,
+    "pose": "stand"
+   },
+   "label": "9 PER SQUARE METRE"
+  },
+  {
+   "text": "But here's the twist. Scientists found the wood isn't perfect.",
+   "pose": "think",
+   "prop": {
+    "kind": "icon",
+    "name": "question"
+   }
+  },
+  {
+   "text": "Some bacteria can eat wood without oxygen. Just very, very slowly.",
+   "pose": "facepalm",
+   "prop": {
+    "kind": "timer",
+    "from": 0,
+    "to": 100,
+    "unit": "years"
+   }
+  },
+  {
+   "text": "Every structure they studied had some damage.",
+   "pose": "sad",
+   "prop": {
+    "kind": "icon",
+    "name": "cross"
+   }
+  },
+  {
+   "text": "But water fills the spaces the bacteria leave, so the posts keep their shape.",
+   "pose": "explain",
+   "prop": {
+    "kind": "icon",
+    "name": "check"
+   }
+  },
+  {
+   "text": "One researcher says they'll last as long as the mud, water and wood stay unchanged.",
+   "pose": "pointUp",
+   "prop": {
+    "kind": "letters",
+    "text": "MWW"
+   }
+  },
+  {
+   "text": "Tomorrow, water again, but this time you're inside a car, and it's sinking. You have about a minute. That's tomorrow's story.",
+   "pose": "think",
+   "prop": {
+    "kind": "car",
+    "water": [
+     0.05,
+     0.2
+    ]
+   },
+   "label": "TOMORROW"
+  }
+ ],
+ "day": 16
+}

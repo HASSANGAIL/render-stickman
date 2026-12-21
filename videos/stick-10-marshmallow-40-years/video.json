@@ -1,0 +1,153 @@
+{
+ "id": "stick-10-marshmallow-40-years",
+ "kind": "stick",
+ "title": "The Marshmallow Kids, Forty Years Later",
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "voice": {
+  "engine": "kokoro-v1.0",
+  "voice": "am_fenrir",
+  "speed": 1.0,
+  "lang": "en-us"
+ },
+ "series": null,
+ "lines": [
+  {
+   "text": "These kids took the marshmallow test around 1970.",
+   "pose": "sit",
+   "prop": {
+    "kind": "marshmallow",
+    "count": 1
+   },
+   "label": "THE MARSHMALLOW KIDS"
+  },
+  {
+   "text": "Scientists kept checking on them for decades.",
+   "pose": "explain",
+   "prop": {
+    "kind": "timer",
+    "from": 0,
+    "to": 40,
+    "unit": "years"
+   }
+  },
+  {
+   "text": "The first test was run in the late 1960s and early 1970s, with about five hundred fifty preschoolers.",
+   "pose": "explain",
+   "prop": {
+    "kind": "icon",
+    "name": "kids"
+   },
+   "label": "ABOUT 550 KIDS"
+  },
+  {
+   "text": "Some ate the treat fast. Some waited for two.",
+   "prop": {
+    "kind": "split",
+    "a": {
+     "label": "EATS IT",
+     "pose": "laugh"
+    },
+    "b": {
+     "label": "WAITS",
+     "pose": "facepalm"
+    }
+   }
+  },
+  {
+   "text": "In 2011, researchers brought back fifty nine of them, now adults.",
+   "pose": "point",
+   "prop": {
+    "kind": "crowd",
+    "n": 5,
+    "pose": "stand"
+   },
+   "label": "2011 · 59 ADULTS"
+  },
+  {
+   "text": "This time there was no marshmallow. A happy face on a screen took its place.",
+   "pose": "explain",
+   "prop": {
+    "kind": "icon",
+    "name": "phone"
+   }
+  },
+  {
+   "text": "Their job: press a button for some faces and hold back for others.",
+   "pose": "hold",
+   "prop": {
+    "kind": "icon",
+    "name": "phone"
+   }
+  },
+  {
+   "text": "The kids who couldn't wait still found it harder to hold back, about forty years later.",
+   "pose": "think",
+   "prop": {
+    "kind": "icon",
+    "name": "question"
+   }
+  },
+  {
+   "text": "Brain scans showed different patterns between the two groups too.",
+   "pose": "explain",
+   "prop": {
+    "kind": "icon",
+    "name": "bulb"
+   }
+  },
+  {
+   "text": "So the test seemed to catch something lasting. But the group was small.",
+   "pose": "shrug",
+   "prop": {
+    "kind": "stamp",
+    "text": "ONLY 59"
+   }
+  },
+  {
+   "text": "Later, a team reached one hundred thirteen of the original kids, at about forty six.",
+   "pose": "point",
+   "prop": {
+    "kind": "crowd",
+    "n": 5,
+    "pose": "stand"
+   },
+   "label": "113 ADULTS · AGE 46"
+  },
+  {
+   "text": "They looked at money, savings, income and education.",
+   "pose": "explain",
+   "prop": {
+    "kind": "icon",
+    "name": "money"
+   }
+  },
+  {
+   "text": "Waiting as a preschooler predicted almost none of it.",
+   "pose": "pointUp",
+   "prop": {
+    "kind": "stamp",
+    "text": "ALMOST NONE"
+   }
+  },
+  {
+   "text": "A few minutes with a marshmallow at age four says very little about a whole life.",
+   "pose": "cheer",
+   "prop": {
+    "kind": "marshmallow",
+    "count": 2
+   }
+  },
+  {
+   "text": "Tomorrow, a video where people count basketball passes, and about half of them miss a gorilla. That's tomorrow's story.",
+   "pose": "think",
+   "prop": {
+    "kind": "icon",
+    "name": "question"
+   },
+   "label": "TOMORROW"
+  }
+ ],
+ "day": 10
+}

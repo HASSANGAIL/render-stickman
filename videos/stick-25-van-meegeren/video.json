@@ -1,0 +1,138 @@
+{
+ "id": "stick-25-van-meegeren",
+ "kind": "stick",
+ "title": "He Proved He Was a Forger to Save His Life",
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "voice": {
+  "engine": "kokoro-v1.0",
+  "voice": "am_fenrir",
+  "speed": 1.0,
+  "lang": "en-us"
+ },
+ "series": null,
+ "lines": [
+  {
+   "text": "To escape a possible death sentence, he confessed to forgery.",
+   "pose": "shocked",
+   "prop": {
+    "kind": "icon",
+    "name": "bars-jail"
+   },
+   "label": "1945"
+  },
+  {
+   "text": "In May 1945, Allied forces found Hermann Göring's hidden art, including a prized Vermeer.",
+   "pose": "point",
+   "prop": {
+    "kind": "icon",
+    "name": "map"
+   },
+   "label": "MAY 1945"
+  },
+  {
+   "text": "Göring had traded one hundred and thirty-seven looted paintings for it.",
+   "pose": "shocked",
+   "prop": {
+    "kind": "icon",
+    "name": "money"
+   },
+   "label": "137 PAINTINGS"
+  },
+  {
+   "text": "The man who sold it was a Dutch painter, Han van Meegeren.",
+   "pose": "point",
+   "prop": {
+    "kind": "icon",
+    "name": "hat"
+   },
+   "label": "HAN VAN MEEGEREN"
+  },
+  {
+   "text": "He was arrested for helping the enemy, and threatened with the death penalty.",
+   "pose": "sad",
+   "prop": {
+    "kind": "icon",
+    "name": "bars-jail"
+   }
+  },
+  {
+   "text": "So he made a stunning claim: that painting isn't a Vermeer. I painted it.",
+   "pose": "pointUp",
+   "prop": {
+    "kind": "stamp",
+    "text": "FAKE",
+    "strike": "VERMEER"
+   }
+  },
+  {
+   "text": "So, watched by reporters and court witnesses, he painted a brand new Vermeer from scratch.",
+   "pose": "hold",
+   "prop": {
+    "kind": "icon",
+    "name": "crayons"
+   }
+  },
+  {
+   "text": "His trick: he mixed Bakelite, a plastic, into the paint, and baked it rock hard.",
+   "pose": "explain",
+   "prop": {
+    "kind": "fire",
+    "mode": "small"
+   }
+  },
+  {
+   "text": "Then he rolled it to make cracks, and filled the cracks with ink.",
+   "pose": "point",
+   "prop": {
+    "kind": "stamp",
+    "text": "CRACKS"
+   }
+  },
+  {
+   "text": "The collaboration charges were dropped. A fake isn't Dutch treasure.",
+   "pose": "cheer",
+   "prop": {
+    "kind": "icon",
+    "name": "check"
+   }
+  },
+  {
+   "text": "In 1947, he got one year in prison, for forgery and fraud.",
+   "pose": "sad",
+   "prop": {
+    "kind": "icon",
+    "name": "bars-jail"
+   },
+   "label": "1947"
+  },
+  {
+   "text": "But many Dutch people saw him as a folk hero, the man who fooled Göring.",
+   "pose": "laugh",
+   "prop": {
+    "kind": "crowd",
+    "n": 4,
+    "pose": "cheer"
+   }
+  },
+  {
+   "text": "Weeks later, before serving his sentence, he died after a heart attack.",
+   "pose": "sad",
+   "prop": {
+    "kind": "icon",
+    "name": "cross"
+   }
+  },
+  {
+   "text": "Next, a banana. Before the 1950s, the top export banana was a different kind, until a fungus struck. That's tomorrow's story.",
+   "pose": "think",
+   "prop": {
+    "kind": "stamp",
+    "text": "BANANA"
+   },
+   "label": "TOMORROW"
+  }
+ ],
+ "day": 25
+}

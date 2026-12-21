@@ -1,0 +1,154 @@
+{
+ "id": "stick-03-round-windows",
+ "kind": "stick",
+ "title": "Why Airplane Windows Have Round Corners",
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "voice": {
+  "engine": "kokoro-v1.0",
+  "voice": "am_fenrir",
+  "speed": 1.0,
+  "lang": "en-us"
+ },
+ "series": null,
+ "lines": [
+  {
+   "text": "Look closely at a plane window. The corners are rounded.",
+   "pose": "point",
+   "prop": {
+    "kind": "icon",
+    "name": "plane"
+   },
+   "label": "WHY ROUND?"
+  },
+  {
+   "text": "That shape was learned the hard way, in the 1950s.",
+   "pose": "sad",
+   "prop": {
+    "kind": "icon",
+    "name": "question"
+   }
+  },
+  {
+   "text": "In 1952, Britain's Comet became the world's first jet airliner in service.",
+   "pose": "cheer",
+   "prop": {
+    "kind": "icon",
+    "name": "plane"
+   },
+   "label": "1952 · THE COMET"
+  },
+  {
+   "text": "In January 1954, a Comet broke apart in the air near Elba, in Italy.",
+   "pose": "shocked",
+   "prop": {
+    "kind": "icon",
+    "name": "cross"
+   },
+   "label": "1954 · ELBA"
+  },
+  {
+   "text": "Three months later, another Comet broke up near Naples.",
+   "pose": "sad",
+   "prop": {
+    "kind": "icon",
+    "name": "cross"
+   }
+  },
+  {
+   "text": "The Comets were grounded. Nobody knew what was tearing them open.",
+   "pose": "shrug",
+   "prop": {
+    "kind": "icon",
+    "name": "question"
+   }
+  },
+  {
+   "text": "So engineers sank a whole Comet body in a giant water tank.",
+   "pose": "explain",
+   "prop": {
+    "kind": "stamp",
+    "text": "WATER TANK"
+   }
+  },
+  {
+   "text": "They pumped its cabin up and down, again and again, like flight after flight.",
+   "pose": "explain",
+   "prop": {
+    "kind": "timer",
+    "from": 0,
+    "to": 3057,
+    "unit": "flights"
+   }
+  },
+  {
+   "text": "After 3,057 cycles, the cabin burst.",
+   "pose": "shocked",
+   "prop": {
+    "kind": "stamp",
+    "text": "BURST"
+   },
+   "label": "3,057 CYCLES"
+  },
+  {
+   "text": "The crack began at a corner of a squarish escape-hatch window.",
+   "pose": "point",
+   "prop": {
+    "kind": "stamp",
+    "text": "CORNER"
+   }
+  },
+  {
+   "text": "On the Elba wreck, it began at a corner of a small roof window for a radio antenna.",
+   "pose": "explain",
+   "prop": {
+    "kind": "icon",
+    "name": "plane"
+   }
+  },
+  {
+   "text": "A sharp corner piles stress into one tiny spot.",
+   "pose": "pointUp",
+   "prop": {
+    "kind": "stamp",
+    "text": "STRESS"
+   }
+  },
+  {
+   "text": "Over many flights, the metal there wears out. That's metal fatigue.",
+   "pose": "facepalm",
+   "prop": {
+    "kind": "stamp",
+    "text": "FATIGUE"
+   },
+   "label": "METAL FATIGUE"
+  },
+  {
+   "text": "A rounded corner spreads that stress along the curve instead.",
+   "pose": "explain",
+   "prop": {
+    "kind": "icon",
+    "name": "check"
+   }
+  },
+  {
+   "text": "Later Comets got oval windows, and later airliners got rounded corners.",
+   "pose": "cheer",
+   "prop": {
+    "kind": "icon",
+    "name": "plane"
+   }
+  },
+  {
+   "text": "A simple test with three lines, where most people gave a wrong answer at least once. That's tomorrow's story.",
+   "pose": "think",
+   "prop": {
+    "kind": "letters",
+    "text": "ABC"
+   },
+   "label": "TOMORROW"
+  }
+ ],
+ "day": 3
+}

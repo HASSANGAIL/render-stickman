@@ -1,0 +1,157 @@
+{
+ "id": "stick-02-af447",
+ "kind": "stick",
+ "title": "The Black Box Found Four Kilometres Down",
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "voice": {
+  "engine": "kokoro-v1.0",
+  "voice": "am_fenrir",
+  "speed": 1.0,
+  "lang": "en-us"
+ },
+ "series": null,
+ "lines": [
+  {
+   "text": "This flight recorder lay almost four kilometres under the Atlantic.",
+   "pose": "hold",
+   "prop": {
+    "kind": "box",
+    "color": "orange"
+   },
+   "label": "ABOUT 3,900 M DOWN"
+  },
+  {
+   "text": "It was found nearly two years after the crash.",
+   "pose": "shocked",
+   "prop": {
+    "kind": "timer",
+    "from": 0,
+    "to": 2,
+    "unit": "years"
+   }
+  },
+  {
+   "text": "In June 2009, Air France Flight 447 from Rio to Paris went down.",
+   "pose": "sad",
+   "prop": {
+    "kind": "icon",
+    "name": "plane"
+   },
+   "label": "JUNE 1, 2009"
+  },
+  {
+   "text": "All 228 people on board died.",
+   "pose": "sad",
+   "prop": {
+    "kind": "icon",
+    "name": "cross"
+   }
+  },
+  {
+   "text": "Its recorders had pingers, meant to beep for at least thirty days.",
+   "pose": "explain",
+   "prop": {
+    "kind": "box",
+    "color": "orange",
+    "sonar": true
+   }
+  },
+  {
+   "text": "Ships and a submarine listened for a month. They heard nothing.",
+   "pose": "shrug",
+   "prop": {
+    "kind": "icon",
+    "name": "boat"
+   }
+  },
+  {
+   "text": "Sonar searches in 2009 and 2010 found nothing either.",
+   "pose": "facepalm",
+   "prop": {
+    "kind": "icon",
+    "name": "radar"
+   }
+  },
+  {
+   "text": "In 2011, search experts redid the math.",
+   "pose": "think",
+   "prop": {
+    "kind": "icon",
+    "name": "map"
+   },
+   "label": "2011"
+  },
+  {
+   "text": "They asked a strange question. What if the pingers never worked at all?",
+   "pose": "pointUp",
+   "prop": {
+    "kind": "icon",
+    "name": "question"
+   }
+  },
+  {
+   "text": "Then the silence meant nothing, and the best spot was near the plane's last known position.",
+   "pose": "explain",
+   "prop": {
+    "kind": "icon",
+    "name": "map"
+   }
+  },
+  {
+   "text": "Robot submarines started right there. After about a week, they found the wreckage.",
+   "pose": "cheer",
+   "prop": {
+    "kind": "icon",
+    "name": "radar"
+   },
+   "label": "FOUND · APRIL 2011"
+  },
+  {
+   "text": "Weeks later, another robot lifted both recorders off the seabed.",
+   "pose": "hold",
+   "prop": {
+    "kind": "box",
+    "color": "orange"
+   }
+  },
+  {
+   "text": "After almost two years in deep seawater, the data could still be read.",
+   "pose": [
+    "shocked",
+    "cheer"
+   ],
+   "prop": {
+    "kind": "icon",
+    "name": "check"
+   }
+  },
+  {
+   "text": "Ice had likely blocked the speed sensors, and the crew never realised the plane had stalled.",
+   "pose": "explain",
+   "prop": {
+    "kind": "icon",
+    "name": "cloud"
+   }
+  },
+  {
+   "text": "And a recovered pinger? Even on a fresh battery, it stayed silent.",
+   "pose": "facepalm",
+   "prop": {
+    "kind": "box",
+    "color": "orange"
+   }
+  },
+  {
+   "text": "Airplane windows have rounded corners, and that came from a hard lesson in the 1950s. That's tomorrow's story.",
+   "pose": "think",
+   "prop": {
+    "kind": "icon",
+    "name": "plane"
+   },
+   "label": "TOMORROW"
+  }
+ ],
+ "day": 2
+}
