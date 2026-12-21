@@ -1,0 +1,56 @@
+name: upload-private
+# Hands rendered full-quality videos to the owner's n8n, which uploads each one to YouTube as PRIVATE
+# (never public, never scheduled). After a 2xx answer the full-quality artifact is deleted here.
+# Which artifacts and their titles: .github/upload-titles.json (artifact name -> title). Nothing else is uploaded.
+# Needs repo secrets N8N_UPLOAD_URL and N8N_UPLOAD_TOKEN. No AI calls.
+on:
+  workflow_dispatch:
+    inputs:
+      runs:
+        description: 'render run ids, space separated'
+        required: true
+permissions:
+  contents: read
+  actions: write
+concurrency:
+  group: upload-private
+  cancel-in-progress: false
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github
+      - name: Upload as private, then delete the full artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+          N8N_UPLOAD_URL: ${{ secrets.N8N_UPLOAD_URL }}
+          N8N_UPLOAD_TOKEN: ${{ secrets.N8N_UPLOAD_TOKEN }}
+          RUNS: ${{ inputs.runs }}
+        run: |
+          set -u
+          [ -n "$N8N_UPLOAD_URL" ] && [ -n "$N8N_UPLOAD_TOKEN" ] || { echo "secrets N8N_UPLOAD_URL / N8N_UPLOAD_TOKEN missing"; exit 1; }
+          [[ "$RUNS" =~ ^[0-9\ ]+$ ]] || { echo "bad run ids"; exit 1; }
+          T=.github/upload-titles.json; ok=0; bad=0
+          for run in $RUNS; do
+            while read -r aid name; do
+              title=$(jq -r --arg n "$name" '.[$n] // empty' "$T"); [ -n "$title" ] || continue
+              rm -rf dl && mkdir dl
+              gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$aid/zip" > dl/a.zip && unzip -q dl/a.zip -d dl
+              f=$(ls dl/*.mp4 | head -1)
+              code=$(curl -sS -o resp.json -w '%{http_code}' --max-time 900 -X POST "$N8N_UPLOAD_URL" \
+                -H "Authorization: Bearer $N8N_UPLOAD_TOKEN" \
+                --form-string "title=$title" --form-string "privacy=private" \
+                --form-string "description=Private review copy. Not published." \
+                -F "video=@$f;type=video/mp4") || code=000
+              if [[ "$code" =~ ^2 ]] && vid=$(jq -re '.id' resp.json); then
+                echo "UPLOADED $name https://youtu.be/$vid"; echo "| $title | https://youtu.be/$vid |" >> "$GITHUB_STEP_SUMMARY"; ok=$((ok+1))
+                gh api -X DELETE "repos/$GITHUB_REPOSITORY/actions/artifacts/$aid" >/dev/null && echo "  deleted full artifact $name"
+              else
+                echo "FAILED $name (n8n answered $code)"; head -c 300 resp.json 2>/dev/null; echo; bad=$((bad+1))
+              fi
+            done < <(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/artifacts?per_page=100" --jq '.artifacts[] | select(.expired|not) | "\(.id) \(.name)"')
+          done
+          echo "UPLOAD DONE ok=$ok failed=$bad"; [ "$bad" -eq 0 ]
