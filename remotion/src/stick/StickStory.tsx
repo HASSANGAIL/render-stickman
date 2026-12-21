@@ -1,0 +1,245 @@
+import React, {useMemo} from 'react';
+import {AbsoluteFill, Html5Audio, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import type {CalculateMetadataFunction} from 'remotion';
+import {Captions} from '../shared/Captions.tsx';
+import {paginateTiming} from '../shared/captions.ts';
+import {useVoxFonts} from '../shared/fonts.ts';
+import {FONT_SANS, resolveSfx} from '../shared/theme.ts';
+import {blend, type Pose} from './pose.ts';
+import {INK, PAPER, PropView, YELLOW, resolvePose} from './props.tsx';
+import {StickFigure} from './StickFigure.tsx';
+import type {PoseRef, StickStoryProps} from './types.ts';
+
+const BG = '#f4efe4';
+const GROUND = 1290;
+const PIP_X = 300;
+const PROP = {x: 745, y: 905, s: 0.82};
+
+type Span = {i: number; from: number; to: number};
+
+/** Frames each line owns: from its start to the next line's start (the last runs to the end). */
+const spans = (starts: number[], total: number): Span[] =>
+  starts.map((s, i) => ({i, from: s, to: i + 1 < starts.length ? starts[i + 1] : total}));
+
+const posesOf = (p: PoseRef | PoseRef[] | undefined): PoseRef[] => (p === undefined ? [] : Array.isArray(p) ? p : [p]);
+
+/** Pip's pose at a frame: each line's poses are spread over its span, with a 7-frame ease between them. */
+const pipPose = (lines: StickStoryProps['video']['lines'], sp: Span[], frame: number): Pose | null => {
+  const keys: {at: number; pose: PoseRef}[] = [];
+  sp.forEach((s) => {
+    const ps = posesOf(lines[s.i]?.pose);
+    ps.forEach((p, k) => keys.push({at: s.from + Math.round(((s.to - s.from) * k) / ps.length), pose: p}));
+  });
+  if (!keys.length) return null;
+  let k = keys.length - 1;
+  while (k > 0 && keys[k].at > frame) k--;
+  const cur = keys[k];
+  const now = resolvePose(cur.pose, frame);
+  if (k === 0) return now;
+  const prev = resolvePose(keys[k - 1].pose, cur.at);
+  const t = interpolate(frame, [cur.at, cur.at + 7], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const e = 1 - Math.pow(1 - t, 3);
+  return blend(prev, now, e);
+};
+
+const sway = (p: Pose, frame: number): Pose => ({
+  ...p,
+  lean: p.lean + Math.sin(frame / 22) * 1.2,
+  rArm: p.rArm + Math.sin(frame / 18) * 1.5,
+  lArm: p.lArm - Math.sin(frame / 20) * 1.5,
+});
+
+const Headline: React.FC<{text: string; local: number}> = ({text, local}) => {
+  const {fps} = useVideoConfig();
+  const s = spring({frame: local, fps, config: {damping: 14, stiffness: 160}});
+  return (
+    <div
+      style={{
+        position: 'absolute',
+        top: 300,
+        left: 0,
+        width: 1080,
+        display: 'flex',
+        justifyContent: 'center',
+        transform: `translateY(${(1 - s) * -30}px)`,
+        opacity: s,
+      }}
+    >
+      <div
+        style={{
+          maxWidth: 900,
+          background: YELLOW,
+          color: INK,
+          fontFamily: FONT_SANS,
+          fontWeight: 800,
+          fontSize: 56,
+          lineHeight: 1.15,
+          padding: '18px 30px',
+          textAlign: 'center',
+          letterSpacing: 0.5,
+          boxShadow: '0 8px 0 rgba(0,0,0,0.12)',
+        }}
+      >
+        {text}
+      </div>
+    </div>
+  );
+};
+
+export const StickStory: React.FC<StickStoryProps> = ({video, timing, voiceFile}) => {
+  const frame = useCurrentFrame();
+  const {fps, durationInFrames} = useVideoConfig();
+  const fontsReady = useVoxFonts();
+  const lines = video.lines;
+  const starts = useMemo(
+    () => lines.map((_, i) => Math.round((timing.lines[i]?.start ?? (i * timing.duration) / lines.length) * fps)),
+    [lines, timing, fps],
+  );
+  const sp = useMemo(() => spans(starts, durationInFrames), [starts, durationInFrames]);
+  const pages = useMemo(() => paginateTiming(timing, 5), [timing]);
+  const cur = sp.find((s) => frame >= s.from && frame < s.to) ?? sp[sp.length - 1];
+  const line = lines[cur.i];
+  const local = frame - cur.from;
+  const t = (frame - cur.from) / Math.max(1, cur.to - cur.from);
+
+  // Is a word being spoken right now? (drives the mouth)
+  const sec = frame / fps;
+  const tl = timing.lines[cur.i];
+  const talking = !!tl?.words?.some((w) => sec >= w.start && sec < w.end);
+
+  // Camera: a small punch-in at every line, then a slow drift (alternating direction).
+  const punch = interpolate(local, [0, 6], [1.035, 1], {extrapolateRight: 'clamp'});
+  const drift = 1 + (cur.i % 2 === 0 ? 0.025 * t : 0.025 * (1 - t));
+  const cam = punch * drift;
+
+  // The prop pops in when it changes from the previous line.
+  const prevProp = cur.i > 0 ? JSON.stringify(lines[cur.i - 1].prop ?? null) : 'start';
+  const newProp = JSON.stringify(line.prop ?? null) !== prevProp;
+  const pop = newProp ? spring({frame: local, fps, config: {damping: 12, stiffness: 170}}) : 1;
+
+  const split = line.prop?.kind === 'split' ? line.prop : null;
+  const pose = pipPose(lines, sp, frame);
+  const series = video.series ?? null;
+  const lastLine = cur.i === lines.length - 1;
+  const nextCard = series && series.part < series.of && lastLine;
+
+  if (!fontsReady) return <AbsoluteFill style={{backgroundColor: BG}} />;
+
+  return (
+    <AbsoluteFill style={{backgroundColor: BG}}>
+      <AbsoluteFill style={{transform: `scale(${cam})`, transformOrigin: '540px 960px'}}>
+        <svg width={1080} height={1920} viewBox="0 0 1080 1920">
+          <defs>
+            <radialGradient id="vig" cx="50%" cy="45%" r="75%">
+              <stop offset="60%" stopColor={BG} stopOpacity={0} />
+              <stop offset="100%" stopColor="#d9cfb8" stopOpacity={0.9} />
+            </radialGradient>
+          </defs>
+          <rect width={1080} height={1920} fill="url(#vig)" />
+          <path d={`M 40 ${GROUND} L 1040 ${GROUND}`} stroke={INK} strokeWidth={6} opacity={0.22} strokeLinecap="round" />
+          {split ? (
+            <g>
+              {[split.a, split.b].map((side, k) => (
+                <g key={k}>
+                  <StickFigure
+                    pose={sway(resolvePose(side.pose, frame), frame + k * 40)}
+                    x={k === 0 ? 290 : 790}
+                    y={GROUND}
+                    scale={0.85}
+                    facing={k === 0 ? 1 : -1}
+                    frame={frame + k * 60}
+                    accent={k === 0 ? '#f06b2a' : '#3a7bd5'}
+                  />
+                  <g transform={`translate(${k === 0 ? 290 : 790} 680) scale(${pop})`}>
+                    <rect x={-170} y={-48} width={340} height={96} rx={14} fill={k === 0 ? '#2e9d4f' : '#d0342c'} />
+                    <text x={0} y={18} textAnchor="middle" fontSize={50} fontWeight={800} fill={PAPER} fontFamily={FONT_SANS}>
+                      {side.label}
+                    </text>
+                  </g>
+                </g>
+              ))}
+              <text x={540} y={1000} textAnchor="middle" fontSize={70} fontWeight={900} fill={INK} fontFamily={FONT_SANS}>
+                VS
+              </text>
+            </g>
+          ) : (
+            <g>
+              {line.prop ? (
+                <g transform={`translate(${PROP.x} ${PROP.y}) scale(${PROP.s * pop})`}>
+                  <PropView prop={line.prop} local={local} t={t} fps={fps} />
+                </g>
+              ) : null}
+              {pose ? <StickFigure pose={sway(pose, frame)} x={PIP_X} y={GROUND} scale={0.95} frame={frame} talking={talking} /> : null}
+            </g>
+          )}
+        </svg>
+      </AbsoluteFill>
+
+      {line.label ? <Headline key={cur.i} text={line.label} local={local} /> : null}
+
+      {series ? (
+        <div
+          style={{
+            position: 'absolute',
+            top: 200,
+            left: 90,
+            padding: '8px 18px',
+            background: INK,
+            color: PAPER,
+            fontFamily: FONT_SANS,
+            fontWeight: 800,
+            fontSize: 36,
+            letterSpacing: 1,
+          }}
+        >
+          PART {series.part}/{series.of}
+        </div>
+      ) : null}
+
+      {nextCard ? (
+        <div
+          style={{
+            position: 'absolute',
+            top: 1150,
+            right: 70,
+            padding: '14px 26px',
+            background: YELLOW,
+            color: INK,
+            fontFamily: FONT_SANS,
+            fontWeight: 900,
+            fontSize: 50,
+            border: `6px solid ${INK}`,
+            transform: `scale(${1 + 0.05 * Math.sin(frame / 5)}) translateX(${interpolate(local, [0, 10], [200, 0], {extrapolateRight: 'clamp'})}px)`,
+          }}
+        >
+          {series?.next ?? `PART ${(series?.part ?? 0) + 1} →`}
+        </div>
+      ) : null}
+
+      <Captions pages={pages} />
+
+      {voiceFile ? <Html5Audio name="Voice" src={staticFile(voiceFile)} volume={1} /> : null}
+      {sp.map((s) => {
+        const l = lines[s.i];
+        const changed = JSON.stringify(l.prop ?? null) !== (s.i > 0 ? JSON.stringify(lines[s.i - 1].prop ?? null) : 'start');
+        const sfx = resolveSfx(l.sfx === undefined ? (changed && l.prop ? 'pop' : null) : l.sfx);
+        if (!sfx) return null;
+        return (
+          <Sequence key={'sfx' + s.i} name={`sfx ${sfx}`} from={s.from} layout="none">
+            <Html5Audio src={staticFile(`sfx/${sfx}.wav`)} volume={0.25} />
+          </Sequence>
+        );
+      })}
+    </AbsoluteFill>
+  );
+};
+
+export const calculateStickMetadata: CalculateMetadataFunction<StickStoryProps> = ({props}) => {
+  const fps = props.video.fps && props.video.fps > 0 ? props.video.fps : 30;
+  return {
+    fps,
+    width: props.video.width ?? 1080,
+    height: props.video.height ?? 1920,
+    durationInFrames: Math.max(1, Math.ceil((props.timing.duration ?? 1) * fps)),
+  };
+};

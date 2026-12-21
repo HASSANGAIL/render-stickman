@@ -1,0 +1,90 @@
+name: render-stick
+# Renders every stick-man video under videos/ on a render-stick/** branch, one job per video.
+# No AI calls. Artifacts (1 day, never committed): review-<id> (720p, under 25 MB), check-<id> (frame sheet), <id> (full quality).
+on:
+  push:
+    branches: ['render-stick/**']
+permissions:
+  contents: read
+concurrency:
+  group: render-stick-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    outputs:
+      ids: ${{ steps.ids.outputs.ids }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: ids
+        run: |
+          ids=$(for d in videos/*/; do id=$(basename "$d"); [[ "$id" =~ ^[A-Za-z0-9._-]+$ ]] && test -f "$d/video.json" && test -f "$d/timing.json" && test -f "$d/voice.wav" && echo "$id"; done | jq -R . | jq -cs .)
+          echo "ids=$ids" >> "$GITHUB_OUTPUT"
+          echo "videos: $ids"
+  render:
+    needs: list
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        id: ${{ fromJson(needs.list.outputs.ids) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: remotion/package-lock.json
+      - name: Install
+        working-directory: remotion
+        run: npm ci --no-audit --no-fund
+      - name: Browser
+        working-directory: remotion
+        run: npx remotion browser ensure
+      - name: Render
+        working-directory: remotion
+        env:
+          ID: ${{ matrix.id }}
+        run: |
+          start=$(date +%s)
+          node render-stick.mjs "$ID" --out "$GITHUB_WORKSPACE/out/$ID.mp4"
+          echo "render_seconds=$(( $(date +%s) - start ))" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: ffmpeg
+        run: command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; }
+      - name: Review copy (720p, capped bitrate, under 25 MB)
+        env:
+          ID: ${{ matrix.id }}
+        run: |
+          mkdir -p out/review
+          ffmpeg -v error -y -i "out/$ID.mp4" -vf scale=720:-2 -c:v libx264 -preset veryfast -crf 26 -maxrate 2200k -bufsize 4400k \
+            -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart "out/review/$ID-review.mp4"
+          ls -l out/review | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Frame check sheet (one frame every 4 s)
+        continue-on-error: true
+        env:
+          ID: ${{ matrix.id }}
+        run: |
+          mkdir -p out/check
+          ffmpeg -v error -y -i "out/$ID.mp4" -vf "fps=1/4,scale=270:-2,tile=6x3" -frames:v 1 "out/check/$ID-sheet.png"
+      # three separate artifacts, so the small ones download in seconds
+      - uses: actions/upload-artifact@v4
+        with:
+          name: review-${{ matrix.id }}
+          path: out/review/*.mp4
+          retention-days: 1
+          if-no-files-found: error
+          compression-level: 0
+      - uses: actions/upload-artifact@v4
+        with:
+          name: check-${{ matrix.id }}
+          path: out/check/*.png
+          retention-days: 1
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.id }}
+          path: out/*.mp4
+          retention-days: 1
+          if-no-files-found: error
+          compression-level: 0
