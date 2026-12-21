@@ -292,14 +292,19 @@ export const PropView: React.FC<{prop: Prop; local: number; t: number; fps: numb
     case 'bars': {
       const max = Math.max(prop.a.value, prop.b.value) || 1;
       const g = interpolate(t, [0.05, 0.7], [0, 1], clamp);
+      // value labels shrink so the two never touch (each gets ~210px, mono ~0.6 em per char)
+      const unitTxt = prop.unit ? (/^[A-Za-z]{3,}/.test(prop.unit) ? ' ' : '') + prop.unit : '';
+      const longestVal = Math.max(String(prop.a.value).length, String(prop.b.value).length) + unitTxt.length;
+      const valueFs = Math.min(54, Math.floor(210 / (longestVal * 0.6)));
       const bar = (x: number, d: {label: string; value: number}, c: string) => {
         const h = (d.value / max) * 340 * g;
         return (
           <g transform={`translate(${x} 0)`}>
             <rect x={-70} y={170 - h} width={140} height={h} fill={c} {...line} strokeWidth={8} />
-            <text x={0} y={150 - h} textAnchor="middle" fontSize={54} fontWeight={800} fill={INK} fontFamily="VoxMono">
+            <text x={0} y={150 - h} textAnchor="middle" fontSize={valueFs} fontWeight={800} fill={INK} fontFamily="VoxMono">
               {Math.round(d.value * g)}
-              {prop.unit ?? ''}
+              {/* a word unit gets a space ("35 people"); short ones stay attached ("45%", "15k lives") */}
+              {unitTxt}
             </text>
             <text x={0} y={230} textAnchor="middle" fontSize={36} fontWeight={700} fill={INK} fontFamily="VoxInter">{d.label}</text>
           </g>
