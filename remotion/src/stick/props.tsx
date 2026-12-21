@@ -126,8 +126,6 @@ const Icon: React.FC<{name: IconName; frame: number}> = ({name, frame}) => {
           <rect x={-160} y={-130} width={320} height={260} rx={14} fill={INK} />
           <circle cx={0} cy={0} r={90} fill="#163a24" stroke="#4cd07d" strokeWidth={5} />
           <path d={`M 0 0 L ${90 * Math.cos(frame / 10)} ${90 * Math.sin(frame / 10)}`} stroke="#4cd07d" strokeWidth={6} />
-          <rect x={-120} y={-190} width={240} height={50} fill={RED} />
-          <text x={0} y={-152} textAnchor="middle" fontSize={34} fontWeight={800} fill={PAPER} fontFamily="VoxInter">SECRET</text>
         </g>
       );
     case 'wind': {
@@ -313,6 +311,9 @@ export const PropView: React.FC<{prop: Prop; local: number; t: number; fps: numb
     case 'stamp': {
       const s = spring({frame: local - 4, fps, config: {damping: 11, stiffness: 180}});
       const strike = prop.strike ? interpolate(local, [0, 10], [0, 1], clamp) : 0;
+      // fit the word inside the stamp: ~0.7 em per bold capital
+      const fs = Math.min(92, Math.floor(470 / (Math.max(1, prop.text.length) * 0.7)));
+      const boxW = Math.max(300, Math.min(540, prop.text.length * fs * 0.7 + 90));
       return (
         <g>
           {prop.strike ? (
@@ -322,8 +323,8 @@ export const PropView: React.FC<{prop: Prop; local: number; t: number; fps: numb
             </g>
           ) : null}
           <g transform={`translate(0 ${prop.strike ? 90 : 0}) rotate(-8) scale(${interpolate(s, [0, 1], [2.2, 1])})`} opacity={Math.min(1, s * 2)}>
-            <rect x={-250} y={-70} width={500} height={140} rx={10} fill="none" stroke={RED} strokeWidth={14} />
-            <text x={0} y={30} textAnchor="middle" fontSize={92} fontWeight={900} fill={RED} fontFamily="VoxInter">{prop.text}</text>
+            <rect x={-boxW / 2} y={-70} width={boxW} height={140} rx={10} fill="none" stroke={RED} strokeWidth={14} />
+            <text x={0} y={fs * 0.34} textAnchor="middle" fontSize={fs} fontWeight={900} fill={RED} fontFamily="VoxInter">{prop.text}</text>
           </g>
         </g>
       );
