@@ -274,12 +274,17 @@ export const PropView: React.FC<{prop: Prop; local: number; t: number; fps: numb
       );
     case 'timer': {
       const v = Math.round(interpolate(t, [0.05, 0.85], [prop.from, prop.to], clamp));
-      const label = prop.unit === 'clock' ? `${Math.floor(v / 60)}:${String(v % 60).padStart(2, '0')}` : `${v}${prop.unit ? ' ' + prop.unit : ''}`;
+      // a calendar year shows bare ("1838", not "1838 year")
+      const unitShown = prop.unit === 'year' ? undefined : prop.unit;
+      const label = prop.unit === 'clock' ? `${Math.floor(v / 60)}:${String(v % 60).padStart(2, '0')}` : `${v}${unitShown ? ' ' + (v === 1 && unitShown.endsWith('s') ? unitShown.slice(0, -1) : unitShown) : ''}`;
+      // size the label box for the widest label the count reaches (mono, ~0.62 em per char)
+      const longest = Math.max(label.length, String(prop.to).length + (unitShown && unitShown !== 'clock' ? unitShown.length + 1 : 0));
+      const boxW = Math.max(300, longest * 40 + 70);
       return (
         <g>
           <circle r={150} fill={PAPER} {...line} />
           <path d={`M 0 0 L ${120 * Math.sin(t * Math.PI * 2)} ${-120 * Math.cos(t * Math.PI * 2)}`} stroke={RED} strokeWidth={10} strokeLinecap="round" />
-          <rect x={-150} y={180} width={300} height={90} rx={14} fill={INK} />
+          <rect x={-boxW / 2} y={180} width={boxW} height={90} rx={14} fill={INK} />
           <text x={0} y={245} textAnchor="middle" fontSize={64} fontWeight={800} fill={YELLOW} fontFamily="VoxMono">{label}</text>
         </g>
       );
@@ -377,7 +382,8 @@ export const PropView: React.FC<{prop: Prop; local: number; t: number; fps: numb
           <rect x={-230} y={-120} width={460} height={240} rx={22} fill={PAPER} {...line} />
           <circle cx={-150} cy={0} r={62} fill={YELLOW} {...line} strokeWidth={8} />
           <text x={-150} y={28} textAnchor="middle" fontSize={84} fontWeight={900} fill={INK} fontFamily="VoxMono">{prop.n}</text>
-          <text x={40} y={18} textAnchor="middle" fontSize={prop.text.length > 9 ? 48 : 60} fontWeight={800} fill={INK} fontFamily="VoxInter">{prop.text}</text>
+          {/* text sits right of the number circle and shrinks to fit (~0.68 em per bold capital) */}
+          <text x={-68} y={20} textAnchor="start" fontSize={Math.min(60, Math.floor(280 / (Math.max(1, prop.text.length) * 0.68)))} fontWeight={800} fill={INK} fontFamily="VoxInter">{prop.text}</text>
         </g>
       );
     case 'letters': {
