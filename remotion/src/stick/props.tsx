@@ -2,6 +2,9 @@ import React from 'react';
 import {interpolate, spring} from 'remotion';
 import {POSES} from './pose.ts';
 import {StickFigure} from './StickFigure.tsx';
+import {fmtNum, land, manyCols} from './cue.ts';
+import type {On} from './cue.ts';
+import {Icon as Ink} from './icons.tsx';
 import type {IconName, PoseRef, Prop} from './types.ts';
 import {cycle} from './pose.ts';
 
@@ -19,7 +22,7 @@ const clamp = {extrapolateLeft: 'clamp' as const, extrapolateRight: 'clamp' as c
 export const resolvePose = (p: PoseRef, frame: number) =>
   p === 'walk' || p === 'run' ? cycle(p, (frame / (p === 'run' ? 16 : 30)) % 1) : POSES[p];
 
-const Icon: React.FC<{name: IconName; frame: number}> = ({name, frame}) => {
+const Icon: React.FC<{name: IconName; frame: number; sign?: string}> = ({name, frame, sign = '$'}) => {
   switch (name) {
     case 'plane':
       return (
@@ -57,7 +60,7 @@ const Icon: React.FC<{name: IconName; frame: number}> = ({name, frame}) => {
         <g>
           <rect x={-150} y={-80} width={300} height={160} rx={10} fill="#e8f3d9" {...line} />
           <circle cx={0} cy={0} r={45} fill="none" {...line} />
-          <text x={0} y={22} textAnchor="middle" fontSize={64} fontWeight={800} fill={INK} fontFamily="VoxInter">₣</text>
+          <text x={0} y={22} textAnchor="middle" fontSize={64} fontWeight={800} fill={INK} fontFamily="VoxInter">{sign}</text>
         </g>
       );
     case 'newspaper':
@@ -184,6 +187,11 @@ const Flames: React.FC<{frame: number; w: number; h: number}> = ({frame, w, h}) 
   );
 };
 
+/** Pip's ground line in prop coordinates (StickStory draws props at y 905, scale 0.82; the floor is at 1290). */
+const FLOOR = (1290 - 905) / 0.82;
+const CROWD_SCALE = [1.02, 0.86, 0.72, 0.62, 0.54, 0.46];
+const CROWD_GAP = [0, 230, 180, 145, 122, 104];
+
 const House: React.FC<{x: number}> = ({x}) => (
   <g transform={`translate(${x} 0)`}>
     <rect x={-45} y={-80} width={90} height={80} fill={PAPER} {...line} strokeWidth={7} />
@@ -192,8 +200,112 @@ const House: React.FC<{x: number}> = ({x}) => (
   </g>
 );
 
+export type Cue = (on: On | undefined, dflt: number) => number;
+
+/** Bold label under a drawing; two lines when long. */
+const Under: React.FC<{text: string; x: number; y: number; max: number; size?: number}> = ({text, x, y, max, size = 42}) => {
+  const w = (s: string, fs: number) => s.length * fs * 0.64;
+  let ls = [text];
+  if (w(text, size) > max && text.includes(' ')) {
+    const ws = text.split(' ');
+    let best = Infinity;
+    for (let i = 1; i < ws.length; i++) {
+      const c = [ws.slice(0, i).join(' '), ws.slice(i).join(' ')];
+      const m = Math.max(c[0].length, c[1].length);
+      if (m < best) { best = m; ls = c; }
+    }
+  }
+  const fs = Math.min(size, Math.floor((size * max) / Math.max(1, ...ls.map((l) => w(l, size)))));
+  return <>{ls.map((l, i) => <text key={i} x={x} y={y + i * fs * 1.12} textAnchor="middle" fontSize={fs} fontWeight={800} fill={INK} fontFamily="VoxInter">{l}</text>)}</>;
+};
+
+/** Where 1-4 drawings sit around (0, 0), and their size. */
+const picSlots = (n: number, arrow: boolean, labelled: boolean): {size: number; at: [number, number][]} => {
+  if (n <= 1) return {size: labelled ? 370 : 420, at: [[0, labelled ? -40 : 0]]};
+  if (n === 2) return {size: arrow ? 245 : 290, at: [[-160, labelled ? -30 : 0], [160, labelled ? -30 : 0]]};
+  if (n === 3) return {size: 212, at: [[-150, -190], [150, -190], [0, 150]]};
+  return {size: 225, at: [[-150, -165], [150, -165], [-150, 135], [150, 135]]};
+};
+
+const Pic: React.FC<{prop: Extract<Prop, {kind: 'pic'}>; local: number; fps: number; cue: Cue}> = ({prop, local, fps, cue}) => {
+  const items = prop.items.slice(0, 4);
+  const {size, at} = picSlots(items.length, prop.arrow === true, items.some((i) => i.label));
+  return (
+    <g>
+      {items.map((it, i) => {
+        const f0 = i === 0 && it.on === undefined ? -20 : cue(it.on, 4 + i * 12);
+        const s = i === 0 && it.on === undefined ? 1 : spring({frame: local - f0, fps, config: {damping: 13, stiffness: 180}});
+        if (local < f0) return null;
+        const [x, y] = at[i];
+        const bob = Math.sin((local + i * 25) / 16) * 4;
+        const c = it.cross ? Math.max(0, Math.min(1, (local - cue(it.crossOn, Math.max(0, f0) + 12)) / 7)) : 0;
+        const r = size * 0.42;
+        return (
+          <g key={i}>
+            {prop.arrow && i === 1 ? <path d={`M -30 ${y} L 24 ${y} M 6 ${y - 18} L 26 ${y} L 6 ${y + 18}`} fill="none" {...line} opacity={Math.min(1, s)} /> : null}
+            <g transform={`translate(${x} ${(y + bob).toFixed(2)}) scale(${s.toFixed(4)})`}>
+              <Ink name={it.icon} size={size} stroke={items.length > 1 ? 8 : 10} flip={it.flip} />
+              {it.label ? <Under text={it.label} x={0} y={size * 0.5 + 46} max={items.length > 1 ? 308 : 560} size={items.length > 1 ? 46 : 58} /> : null}
+            </g>
+            {c > 0 ? <path d={`M ${x - r} ${y - r} L ${x - r + 2 * r * c} ${y - r + 2 * r * c} M ${x + r} ${y - r} L ${x + r - 2 * r * c} ${y - r + 2 * r * c}`} stroke={RED} strokeWidth={26} strokeLinecap="round" /> : null}
+          </g>
+        );
+      })}
+    </g>
+  );
+};
+
+const Many: React.FC<{prop: Extract<Prop, {kind: 'many'}>; local: number}> = ({prop, local}) => {
+  const n = Math.max(1, Math.min(40, prop.n));
+  const cols = manyCols(n);
+  const cell = Math.min(560 / cols, 430 / Math.ceil(n / cols));
+  const rows = Math.ceil(n / cols);
+  return (
+    <g>
+      {Array.from({length: n}, (_, i) => {
+        const a = Math.max(0, Math.min(1, (local - (i * 16) / n) / 4));
+        if (a <= 0) return null;
+        const row = Math.floor(i / cols);
+        const inRow = row === rows - 1 ? n - cols * (rows - 1) : cols;
+        const th = (i / n) * Math.PI * 2 + local / 90;
+        const x = prop.ring ? Math.cos(th) * 235 : ((i % cols) - (inRow - 1) / 2) * cell;
+        const y = prop.ring ? Math.sin(th) * 235 : (row - (rows - 1) / 2) * cell - 20;
+        const hot = i < (prop.hot ?? 0);
+        const size = prop.ring ? 70 : cell * 0.88;
+        return (
+          <g key={i} opacity={a} transform={prop.ring ? undefined : `translate(0 ${(Math.sin((local + i * 11) / 9) * 3).toFixed(2)})`}>
+            {hot ? <circle cx={x} cy={y} r={size * 0.56} fill={prop.good ? '#2e9d4f' : RED} opacity={0.28} /> : null}
+            <Ink name={prop.icon} x={x} y={y} size={size} stroke={Math.max(3.5, Math.min(8, size / 24))} />
+          </g>
+        );
+      })}
+      {prop.label ? <Under text={prop.label} x={0} y={prop.ring ? 18 : 272} max={prop.ring ? 330 : 560} size={56} /> : null}
+    </g>
+  );
+};
+
+const Num: React.FC<{prop: Extract<Prop, {kind: 'num'}>; local: number; cue: Cue}> = ({prop, local, cue}) => {
+  const at = cue(prop.on, 2);
+  const from = prop.from ?? 0;
+  const v = Math.round(from + (prop.to - from) * land(local, at));
+  const full = `${prop.prefix ?? ''}${fmtNum(prop.to)}${prop.suffix ?? ''}`;
+  const fs = Math.min(150, Math.floor(560 / (full.length * 0.62)));
+  const y = prop.icon ? 150 : 10;
+  const w = full.length * fs * 0.62 + 70;
+  return (
+    <g>
+      {prop.icon ? <Ink name={prop.icon} y={-110} size={300} stroke={9} /> : null}
+      <g opacity={local >= at ? 1 : 0}>
+        <rect x={-w / 2} y={y - fs * 0.62 - 8} width={w} height={fs * 1.2 + 16} rx={16} fill={INK} />
+        <text x={0} y={y + fs * 0.34} textAnchor="middle" fontSize={fs} fontWeight={800} fill={YELLOW} fontFamily="VoxMono">{`${prop.prefix ?? ''}${fmtNum(v)}${prop.suffix ?? ''}`}</text>
+        {prop.label ? <Under text={prop.label} x={0} y={y + fs * 0.62 + 66} max={560} size={50} /> : null}
+      </g>
+    </g>
+  );
+};
+
 /** Draws one prop centred on (0, 0), animated by `local` (frames since its line began) and `t` (0..1 of the line). */
-export const PropView: React.FC<{prop: Prop; local: number; t: number; fps: number}> = ({prop, local, t, fps}) => {
+export const PropView: React.FC<{prop: Prop; local: number; t: number; fps: number; cue?: Cue}> = ({prop, local, t, fps, cue = (_, d) => d}) => {
   switch (prop.kind) {
     case 'box': {
       const flip = prop.color === 'flip' ? interpolate(t, [0.35, 0.55], [0, 1], clamp) : prop.color === 'orange' ? 1 : 0;
@@ -226,17 +338,23 @@ export const PropView: React.FC<{prop: Prop; local: number; t: number; fps: numb
     }
     case 'icon': {
       const n = prop.count ?? 1;
-      if (n <= 1) return <Icon name={prop.name} frame={local} />;
+      if (n <= 1) return <Icon name={prop.name} frame={local} sign={prop.sign} />;
       return (
         <g>
           {Array.from({length: n}, (_, i) => (
             <g key={i} transform={`translate(${(i - (n - 1) / 2) * 230} 0) scale(0.6)`}>
-              <Icon name={prop.name} frame={local} />
+              <Icon name={prop.name} frame={local} sign={prop.sign} />
             </g>
           ))}
         </g>
       );
     }
+    case 'pic':
+      return <Pic prop={prop} local={local} fps={fps} cue={cue} />;
+    case 'many':
+      return <Many prop={prop} local={local} />;
+    case 'num':
+      return <Num prop={prop} local={local} cue={cue} />;
     case 'fire': {
       const mode = prop.mode ?? 'wall';
       if (mode === 'line') {
@@ -273,17 +391,19 @@ export const PropView: React.FC<{prop: Prop; local: number; t: number; fps: numb
         </g>
       );
     case 'timer': {
-      const v = Math.round(interpolate(t, [0.05, 0.85], [prop.from, prop.to], clamp));
+      const g = land(local);
+      const v = Math.round(prop.from + (prop.to - prop.from) * g);
       // a calendar year shows bare ("1838", not "1838 year")
       const unitShown = prop.unit === 'year' ? undefined : prop.unit;
-      const label = prop.unit === 'clock' ? `${Math.floor(v / 60)}:${String(v % 60).padStart(2, '0')}` : `${v}${unitShown ? ' ' + (v === 1 && unitShown.endsWith('s') ? unitShown.slice(0, -1) : unitShown) : ''}`;
+      const num = fmtNum(v, unitShown === undefined);
+      const label = prop.unit === 'clock' ? `${Math.floor(v / 60)}:${String(v % 60).padStart(2, '0')}` : `${num}${unitShown ? ' ' + (v === 1 && unitShown.endsWith('s') ? unitShown.slice(0, -1) : unitShown) : ''}`;
       // size the label box for the widest label the count reaches (mono, ~0.62 em per char)
-      const longest = Math.max(label.length, String(prop.to).length + (unitShown && unitShown !== 'clock' ? unitShown.length + 1 : 0));
+      const longest = Math.max(label.length, fmtNum(prop.to, unitShown === undefined).length + (unitShown && unitShown !== 'clock' ? unitShown.length + 1 : 0));
       const boxW = Math.max(300, longest * 40 + 70);
       return (
         <g>
           <circle r={150} fill={PAPER} {...line} />
-          <path d={`M 0 0 L ${120 * Math.sin(t * Math.PI * 2)} ${-120 * Math.cos(t * Math.PI * 2)}`} stroke={RED} strokeWidth={10} strokeLinecap="round" />
+          <path d={`M 0 0 L ${120 * Math.sin(g * Math.PI * 2 + t * 0.35)} ${-120 * Math.cos(g * Math.PI * 2 + t * 0.35)}`} stroke={RED} strokeWidth={10} strokeLinecap="round" />
           <rect x={-boxW / 2} y={180} width={boxW} height={90} rx={14} fill={INK} />
           <text x={0} y={245} textAnchor="middle" fontSize={64} fontWeight={800} fill={YELLOW} fontFamily="VoxMono">{label}</text>
         </g>
@@ -291,10 +411,10 @@ export const PropView: React.FC<{prop: Prop; local: number; t: number; fps: numb
     }
     case 'bars': {
       const max = Math.max(prop.a.value, prop.b.value) || 1;
-      const g = interpolate(t, [0.05, 0.7], [0, 1], clamp);
+      const g = land(local);
       // value labels shrink so the two never touch (each gets ~210px, mono ~0.6 em per char)
       const unitTxt = prop.unit ? (/^[A-Za-z]{3,}/.test(prop.unit) ? ' ' : '') + prop.unit : '';
-      const longestVal = Math.max(String(prop.a.value).length, String(prop.b.value).length) + unitTxt.length;
+      const longestVal = Math.max(fmtNum(prop.a.value).length, fmtNum(prop.b.value).length) + unitTxt.length;
       const valueFs = Math.min(54, Math.floor(210 / (longestVal * 0.6)));
       const bar = (x: number, d: {label: string; value: number}, c: string) => {
         const h = (d.value / max) * 340 * g;
@@ -302,19 +422,19 @@ export const PropView: React.FC<{prop: Prop; local: number; t: number; fps: numb
           <g transform={`translate(${x} 0)`}>
             <rect x={-70} y={170 - h} width={140} height={h} fill={c} {...line} strokeWidth={8} />
             <text x={0} y={150 - h} textAnchor="middle" fontSize={valueFs} fontWeight={800} fill={INK} fontFamily="VoxMono">
-              {Math.round(d.value * g)}
+              {fmtNum(Math.round(d.value * g))}
               {/* a word unit gets a space ("35 people"); short ones stay attached ("45%", "15k lives") */}
               {unitTxt}
             </text>
-            <text x={0} y={230} textAnchor="middle" fontSize={36} fontWeight={700} fill={INK} fontFamily="VoxInter">{d.label}</text>
+            <text x={0} y={230} textAnchor="middle" fontSize={Math.min(40, Math.floor(210 / (d.label.length * 0.68)))} fontWeight={800} fill={INK} fontFamily="VoxInter">{d.label}</text>
           </g>
         );
       };
       return (
         <g>
           <path d="M -230 170 L 230 170" {...line} />
-          {bar(-110, prop.a, '#2e9d4f')}
-          {bar(110, prop.b, RED)}
+          {bar(-110, prop.a, prop.red === 'a' ? RED : prop.red === 'none' ? '#8a8170' : '#2e9d4f')}
+          {bar(110, prop.b, prop.red === 'a' ? '#2e9d4f' : prop.red === 'none' ? YELLOW : RED)}
         </g>
       );
     }
@@ -362,7 +482,7 @@ export const PropView: React.FC<{prop: Prop; local: number; t: number; fps: numb
     case 'car': {
       const [w0, w1] = prop.water ?? [0.15, 0.15];
       const lvl = interpolate(t, [0, 1], [w0, w1], clamp);
-      const tilt = 8 + Math.sin(local / 12) * 2;
+      const tilt = w0 <= 0.01 && w1 <= 0.01 ? 0 : 8 + Math.sin(local / 12) * 2; // a car on a dry road stands level
       return (
         <g>
           <defs>
@@ -373,6 +493,7 @@ export const PropView: React.FC<{prop: Prop; local: number; t: number; fps: numb
           <g transform={`rotate(${tilt})`}>
             <path d="M -200 40 L -200 -20 L -130 -20 L -80 -110 L 90 -110 L 150 -20 L 200 -20 L 200 40 Z" fill={PAPER} {...line} />
             <path d="M -70 -95 L 70 -95 L 115 -25 L -115 -25 Z" fill="#cfe3f5" {...line} strokeWidth={7} />
+            {prop.brake ? <g><circle cx={-202} cy={0} r={34 + 6 * Math.sin(local / 3)} fill={RED} opacity={0.35} /><rect x={-212} y={-18} width={22} height={36} rx={6} fill={RED} /></g> : null}
             <circle cx={-120} cy={45} r={34} fill={INK} />
             <circle cx={120} cy={45} r={34} fill={INK} />
           </g>
@@ -388,6 +509,7 @@ export const PropView: React.FC<{prop: Prop; local: number; t: number; fps: numb
           <circle cx={-150} cy={0} r={62} fill={YELLOW} {...line} strokeWidth={8} />
           <text x={-150} y={28} textAnchor="middle" fontSize={84} fontWeight={900} fill={INK} fontFamily="VoxMono">{prop.n}</text>
           {/* text sits right of the number circle and shrinks to fit (~0.68 em per bold capital) */}
+          {prop.icon ? <Ink name={prop.icon} y={-250} size={230} stroke={9} /> : null}
           <text x={-68} y={20} textAnchor="start" fontSize={Math.min(60, Math.floor(280 / (Math.max(1, prop.text.length) * 0.68)))} fontWeight={800} fill={INK} fontFamily="VoxInter">{prop.text}</text>
         </g>
       );
@@ -410,14 +532,15 @@ export const PropView: React.FC<{prop: Prop; local: number; t: number; fps: numb
     case 'crowd': {
       const n = prop.n ?? 4;
       return (
-        <g transform="translate(0 220)">
+        // people stand on the same floor as Pip (they used to float, tiny, in the middle of the frame)
+        <g transform={`translate(0 ${FLOOR})`}>
           {Array.from({length: n}, (_, i) => (
             <StickFigure
               key={i}
               pose={resolvePose(prop.pose ?? 'laugh', local + i * 7)}
-              x={(i - (n - 1) / 2) * 120}
+              x={(i - (n - 1) / 2) * CROWD_GAP[Math.min(n, 6) - 1]}
               y={0}
-              scale={0.42}
+              scale={CROWD_SCALE[Math.min(n, 6) - 1]}
               facing={i % 2 === 0 ? -1 : 1}
               accent="#8a8170"
               frame={local + i * 23}

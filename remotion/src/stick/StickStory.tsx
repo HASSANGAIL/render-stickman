@@ -2,10 +2,12 @@ import React, {useMemo} from 'react';
 import {AbsoluteFill, Html5Audio, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import type {CalculateMetadataFunction} from 'remotion';
 import {Captions} from '../shared/Captions.tsx';
-import {paginateTiming} from '../shared/captions.ts';
+import {paginateTiming, realignWords} from '../shared/captions.ts';
 import {useVoxFonts} from '../shared/fonts.ts';
 import {FONT_SANS, resolveSfx} from '../shared/theme.ts';
 import {blend, type Pose} from './pose.ts';
+import {cueFrame} from './cue.ts';
+import type {On} from './cue.ts';
 import {INK, PAPER, PropView, YELLOW, resolvePose} from './props.tsx';
 import {StickFigure} from './StickFigure.tsx';
 import type {PoseRef, StickStoryProps} from './types.ts';
@@ -99,7 +101,10 @@ export const StickStory: React.FC<StickStoryProps> = ({video, timing, voiceFile}
     [lines, timing],
   );
   const sp = useMemo(() => spans(starts, durationInFrames), [starts, durationInFrames]);
-  const pages = useMemo(() => paginateTiming(timing, 5), [timing]);
+  const pages = useMemo(
+    () => paginateTiming({...timing, lines: timing.lines.map((l, i) => ({...l, words: realignWords(lines[i]?.text ?? '', l.words ?? [])}))}, 5),
+    [timing, lines],
+  );
   const cur = sp.find((s) => frame >= s.from && frame < s.to) ?? sp[sp.length - 1];
   const line = lines[cur.i];
   const local = frame - cur.from;
@@ -119,6 +124,9 @@ export const StickStory: React.FC<StickStoryProps> = ({video, timing, voiceFile}
   const prevProp = cur.i > 0 ? JSON.stringify(lines[cur.i - 1].prop ?? null) : 'start';
   const newProp = JSON.stringify(line.prop ?? null) !== prevProp;
   const pop = newProp ? spring({frame: local, fps: BASE_FPS, config: {damping: 12, stiffness: 170}}) : 1;
+
+  // things inside a prop appear on the word that names them
+  const cue = (on: On | undefined, dflt: number) => cueFrame(tl?.words ?? [], tl?.start ?? 0, cur.to - cur.from, on, dflt);
 
   const split = line.prop?.kind === 'split' ? line.prop : null;
   const pose = pipPose(lines, sp, frame);
@@ -154,8 +162,8 @@ export const StickStory: React.FC<StickStoryProps> = ({video, timing, voiceFile}
                     accent={k === 0 ? '#f06b2a' : '#3a7bd5'}
                   />
                   <g transform={`translate(${k === 0 ? 290 : 790} 680) scale(${pop})`}>
-                    <rect x={-170} y={-48} width={340} height={96} rx={14} fill={k === 0 ? '#2e9d4f' : '#d0342c'} />
-                    <text x={0} y={18} textAnchor="middle" fontSize={50} fontWeight={800} fill={PAPER} fontFamily={FONT_SANS}>
+                    <rect x={-170} y={-48} width={340} height={96} rx={14} fill={split.red === 'none' ? INK : (split.red ?? 'b') === (k === 0 ? 'a' : 'b') ? '#d0342c' : '#2e9d4f'} />
+                    <text x={0} y={18} textAnchor="middle" fontSize={Math.min(50, Math.floor(300 / (side.label.length * 0.68)))} fontWeight={800} fill={PAPER} fontFamily={FONT_SANS}>
                       {side.label}
                     </text>
                   </g>
@@ -169,7 +177,7 @@ export const StickStory: React.FC<StickStoryProps> = ({video, timing, voiceFile}
             <g>
               {line.prop ? (
                 <g transform={`translate(${PROP.x} ${PROP.y}) scale(${PROP.s * pop})`}>
-                  <PropView prop={line.prop} local={local} t={t} fps={BASE_FPS} />
+                  <PropView prop={line.prop} local={newProp ? local : local + 60} t={t} fps={BASE_FPS} cue={cue} />
                 </g>
               ) : null}
               {pose ? <StickFigure pose={sway(pose, frame)} x={PIP_X} y={GROUND} scale={0.95} frame={frame} talking={talking} /> : null}

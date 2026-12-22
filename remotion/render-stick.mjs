@@ -54,6 +54,17 @@ if (video.lines.length !== timing.lines.length) {
   console.warn(`render-stick: warning: ${video.lines.length} scenes but ${timing.lines.length} timed lines; re-run the narrator if the script changed`);
 }
 
+// the same rules as `npm run lint`; printed, never blocking, so an old video still renders
+try {
+  const {lintStick} = await import('./src/stick/lint.ts');
+  const factsFile = join(dir, 'facts.json');
+  const facts = existsSync(factsFile) ? readJson('facts.json').map((f) => f.on_screen) : [];
+  const {bad, warn} = lintStick(video, timing, facts);
+  for (const m of [...bad, ...warn]) console.warn('render-stick: check: ' + m);
+} catch (e) {
+  console.warn('render-stick: data checks skipped: ' + e.message);
+}
+
 // voice -> public/videos/<id>/voice.wav (served by staticFile)
 let voiceFile = null;
 const voiceSrc = join(dir, 'voice.wav');
