@@ -19,6 +19,9 @@ The Vox paper-map videos have their own repo: [render-vox-maps](https://github.c
 
 Checks: `cd remotion && npm run typecheck`.
 
+## Publish the approved copy
+`.github/publish/` sends YouTube only the exact files the owner approved. `approved.json` holds the sha256 of each approved file and of its title and caption (`cards.json`). The upload is private, on the channel in `settings.json`, and publishes by itself on its day. It stops on another file, changed words, another channel, or a time that has passed, and it refuses while the channel or the start date is empty. Nothing starts it but a person: the `upload-private` workflow, or `node .github/publish/upload-approved.mjs upload <folder>` where the private copies are kept. Tests: `node --test .github/publish/upload-approved.test.mjs`.
+
 ## Layout
 - `remotion/src/stick/`: the composition (`StickStory`), figure, poses, props
 - `remotion/src/shared/`: captions, fonts, theme and timing types (copied from the Vox template, kept separate here)
