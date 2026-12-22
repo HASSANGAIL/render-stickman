@@ -3,7 +3,9 @@
   "private": true,
   "scripts": {
     "stick": "node render-stick.mjs",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "node --no-warnings --test tests/*.test.ts",
+    "lint": "node --no-warnings scripts/lint-stick.mjs"
   },
   "dependencies": {
     "@remotion/captions": "4.0.550",

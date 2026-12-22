@@ -1,7 +1,7 @@
 import React from 'react';
 import {useCurrentFrame, useVideoConfig} from 'remotion';
 import type {CaptionPage} from './captions.ts';
-import {activeWordIndex, pageAt} from './captions.ts';
+import {activeWordIndex, evenWidth, pageAt} from './captions.ts';
 import {CAPTION_CY, COLORS, FONT_SANS, SAFE, W} from './theme.ts';
 
 const SIZE = 50;
@@ -18,17 +18,22 @@ export const Captions: React.FC<{pages: CaptionPage[]}> = ({pages}) => {
   const page = pageAt(pages, ms);
   if (!page) return null;
   const active = activeWordIndex(page, ms);
+  // Inter 650 at 50 px: ~0.58 em a letter, plus each word's own padding
+  const widths = page.words.map((w) => w.text.length * SIZE * 0.55 + 20);
+  const row = evenWidth(widths, SAFE.x1 - SAFE.x0 - 28);
+  let left = widths.reduce((a, b) => a + b, 0) > SAFE.x1 - SAFE.x0 - 28 ? row : Infinity;
+  const brk = widths.findIndex((w) => (left -= w) < -0.5); // first word of the second row, -1 = one row
   return (
     <div
       style={{
         position: 'absolute',
         left: 0,
         width: W,
-        top: CAPTION_CY,
+        top: CAPTION_CY - 42,
         height: 0,
         display: 'flex',
         justifyContent: 'center',
-        alignItems: 'center',
+        alignItems: 'flex-start',
       }}
     >
       <div
@@ -49,8 +54,9 @@ export const Captions: React.FC<{pages: CaptionPage[]}> = ({pages}) => {
         }}
       >
         {page.words.map((w, i) => (
+          <React.Fragment key={i}>
+          {i === brk ? <span style={{width: '100%', height: 0}} /> : null}
           <span
-            key={i}
             style={{
               padding: '0 9px',
               margin: '4px 1px',
@@ -63,6 +69,7 @@ export const Captions: React.FC<{pages: CaptionPage[]}> = ({pages}) => {
           >
             {w.text}
           </span>
+          </React.Fragment>
         ))}
       </div>
     </div>

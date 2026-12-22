@@ -14,6 +14,31 @@ const validWord = (w: TimingWord | undefined): w is TimingWord =>
   Number.isFinite(w.start) &&
   Number.isFinite(w.end);
 
+/**
+ * The aligner writes bare words ("escape hatch", "seat belt", no commas). Puts the script's own spelling, hyphens and
+ * punctuation back on the timed words, so captions read as sentences. Returns the words untouched if letters differ.
+ */
+export const realignWords = (text: string, words: TimingWord[]): TimingWord[] => {
+  const letters = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
+  const toks = text.split(/\s+/).filter((x) => letters(x) !== '');
+  if (letters(text) !== letters(words.map((w) => w.w).join(''))) return words;
+  const out: TimingWord[] = [];
+  let k = 0;
+  let used = 0; // letters of words[k] already spoken for
+  for (const tok of toks) {
+    let need = letters(tok).length;
+    const start = words[k].start;
+    let end = words[k].end;
+    while (need > 0 && k < words.length) {
+      const have = letters(words[k].w).length - used;
+      end = words[k].end;
+      if (have <= need) { need -= have; k++; used = 0; } else { used += need; need = 0; }
+    }
+    out.push({w: tok, start, end});
+  }
+  return out;
+};
+
 /** timing.json -> Caption[] (leading space on each word, page break at line ends). */
 export const timingToCaptions = (timing: TimingData): CaptionLike[] => {
   const out: CaptionLike[] = [];
@@ -129,4 +154,17 @@ export const activeWordIndex = (page: CaptionPage, ms: number): number => {
     if (ms >= page.words[i].startMs) idx = i;
   }
   return idx;
+};
+
+/** Width that splits an over-long page into two even rows, so no word is left alone on the second one. */
+export const evenWidth = (widths: number[], max: number): number => {
+  const total = widths.reduce((a, b) => a + b, 0);
+  if (total <= max) return max;
+  let best = max;
+  for (let i = 1, left = 0; i < widths.length; i++) {
+    left += widths[i - 1];
+    const w = Math.max(left, total - left);
+    if (w <= max && w < best) best = w;
+  }
+  return best;
 };

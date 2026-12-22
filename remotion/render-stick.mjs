@@ -8,7 +8,8 @@
 // Options: --concurrency N   --out <file>   --scale 0.5 (stills / quick drafts)
 // Env:     CHROME=/path/to/chrome  is passed on as --browser-executable
 import {spawnSync} from 'node:child_process';
-import {copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {copyFileSync, createReadStream, existsSync, mkdirSync, readFileSync, writeFileSync} from 'node:fs';
 import {availableParallelism, tmpdir} from 'node:os';
 import {dirname, join, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -54,6 +55,18 @@ if (video.lines.length !== timing.lines.length) {
   console.warn(`render-stick: warning: ${video.lines.length} scenes but ${timing.lines.length} timed lines; re-run the narrator if the script changed`);
 }
 
+// Gates: a problem in the pictures (src/stick/lint.ts) or in the pronunciation (pron.json) stops the render. Stills are never blocked.
+{
+  const {pronGate} = await import('./scripts/pron-gate.mjs');
+  const {lintStick} = await import('./src/stick/lint.ts');
+  const factsFile = join(dir, 'facts.json');
+  const facts = existsSync(factsFile) ? readJson('facts.json').map((f) => f.on_screen) : [];
+  const {bad, warn} = lintStick(video, timing, facts);
+  const stop = [...bad, ...(noVoice || still !== undefined ? [] : pronGate(dir))];
+  for (const m of [...stop, ...warn]) console.warn('render-stick: check: ' + m);
+  if (stop.length && still === undefined) fail(`${id} not rendered: ${stop.length} problem(s) above`);
+}
+
 // voice -> public/videos/<id>/voice.wav (served by staticFile)
 let voiceFile = null;
 const voiceSrc = join(dir, 'voice.wav');
@@ -97,4 +110,8 @@ if (still !== undefined) {
   const n = concurrency && concurrency !== true ? concurrency : String(Math.max(1, Math.min(8, availableParallelism())));
   run(['render', 'src/index.ts', 'StickStory', out, `--concurrency=${n}`, '--codec=h264', ...(bitrate && bitrate !== true ? [`--video-bitrate=${bitrate}`] : ['--crf=18']), ...common]);
   console.log(`rendered ${out} in ${((Date.now() - started) / 1000).toFixed(1)} s`);
+  // the fingerprint of the full file: whoever publishes it later can prove it is the reviewed one
+  const hash = createHash('sha256');
+  for await (const part of createReadStream(out)) hash.update(part);
+  console.log(`sha256 ${hash.digest('hex')}  ${id}.mp4`);
 }
