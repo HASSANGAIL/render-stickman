@@ -155,3 +155,16 @@ export const activeWordIndex = (page: CaptionPage, ms: number): number => {
   }
   return idx;
 };
+
+/** Width that splits an over-long page into two even rows, so no word is left alone on the second one. */
+export const evenWidth = (widths: number[], max: number): number => {
+  const total = widths.reduce((a, b) => a + b, 0);
+  if (total <= max) return max;
+  let best = max;
+  for (let i = 1, left = 0; i < widths.length; i++) {
+    left += widths[i - 1];
+    const w = Math.max(left, total - left);
+    if (w <= max && w < best) best = w;
+  }
+  return best;
+};

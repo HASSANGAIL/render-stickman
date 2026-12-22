@@ -23,7 +23,7 @@ export type Prop =
   | {kind: 'town'; fire?: boolean}
   | {kind: 'timer'; from: number; to: number; unit?: string}
   | {kind: 'bars'; a: {label: string; value: number}; b: {label: string; value: number}; unit?: string; /** Which bar is the bad one (red). Default b. */ red?: 'a' | 'b' | 'none'}
-  | {kind: 'stamp'; text: string; strike?: string}
+  | {kind: 'stamp'; text: string; strike?: string; on?: On; /** Good news: green. */ good?: boolean}
   | {kind: 'tower'; sold?: number}
   | {kind: 'car'; water?: [number, number]; /** Dry road car: brake lights on. */ brake?: boolean}
   | {kind: 'step'; n: number; text: string; icon?: InkName}

@@ -169,9 +169,9 @@ export const StickStory: React.FC<StickStoryProps> = ({video, timing, voiceFile}
                   </g>
                 </g>
               ))}
-              <text x={540} y={1000} textAnchor="middle" fontSize={70} fontWeight={900} fill={INK} fontFamily={FONT_SANS}>
+              {split.red === 'none' ? null : <text x={540} y={1000} textAnchor="middle" fontSize={70} fontWeight={900} fill={INK} fontFamily={FONT_SANS}>
                 VS
-              </text>
+              </text>}
             </g>
           ) : (
             <g>

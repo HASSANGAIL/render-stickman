@@ -270,12 +270,14 @@ const Many: React.FC<{prop: Extract<Prop, {kind: 'many'}>; local: number}> = ({p
         const th = (i / n) * Math.PI * 2 + local / 90;
         const x = prop.ring ? Math.cos(th) * 235 : ((i % cols) - (inRow - 1) / 2) * cell;
         const y = prop.ring ? Math.sin(th) * 235 : (row - (rows - 1) / 2) * cell - 20;
-        const hot = i < (prop.hot ?? 0);
+        // on the ring the picked-out ones slip back through the row: a jam rolls backwards while every car drives on
+        const slip = prop.ring && (prop.hot ?? 0) > 1 ? Math.floor(local / 9) : 0;
+        const hot = (i + slip) % n < (prop.hot ?? 0);
         const size = prop.ring ? 70 : cell * 0.88;
         return (
           <g key={i} opacity={a} transform={prop.ring ? undefined : `translate(0 ${(Math.sin((local + i * 11) / 9) * 3).toFixed(2)})`}>
             {hot ? <circle cx={x} cy={y} r={size * 0.56} fill={prop.good ? '#2e9d4f' : RED} opacity={0.28} /> : null}
-            <Ink name={prop.icon} x={x} y={y} size={size} stroke={Math.max(3.5, Math.min(8, size / 24))} />
+            <Ink name={prop.icon} x={x} y={y} size={size} stroke={Math.max(3.5, Math.min(8, size / 24))} flip={prop.ring && Math.sin(th) > 0} />
           </g>
         );
       })}
@@ -286,16 +288,18 @@ const Many: React.FC<{prop: Extract<Prop, {kind: 'many'}>; local: number}> = ({p
 
 const Num: React.FC<{prop: Extract<Prop, {kind: 'num'}>; local: number; cue: Cue}> = ({prop, local, cue}) => {
   const at = cue(prop.on, 2);
-  const from = prop.from ?? 0;
+  // small figures land whole: counting through 1, 2, 3 would show wrong ones ("1 MILES")
+  const from = prop.from ?? (prop.to <= 20 ? prop.to : 0);
   const v = Math.round(from + (prop.to - from) * land(local, at));
   const full = `${prop.prefix ?? ''}${fmtNum(prop.to)}${prop.suffix ?? ''}`;
   const fs = Math.min(150, Math.floor(560 / (full.length * 0.62)));
   const y = prop.icon ? 150 : 10;
+  const hit = 1 + 0.18 * Math.max(0, 1 - (local - at) / 6);
   const w = full.length * fs * 0.62 + 70;
   return (
     <g>
       {prop.icon ? <Ink name={prop.icon} y={-110} size={300} stroke={9} /> : null}
-      <g opacity={local >= at ? 1 : 0}>
+      <g opacity={local >= at ? 1 : 0} transform={`translate(0 ${y}) scale(${hit.toFixed(3)}) translate(0 ${-y})`}>
         <rect x={-w / 2} y={y - fs * 0.62 - 8} width={w} height={fs * 1.2 + 16} rx={16} fill={INK} />
         <text x={0} y={y + fs * 0.34} textAnchor="middle" fontSize={fs} fontWeight={800} fill={YELLOW} fontFamily="VoxMono">{`${prop.prefix ?? ''}${fmtNum(v)}${prop.suffix ?? ''}`}</text>
         {prop.label ? <Under text={prop.label} x={0} y={y + fs * 0.62 + 66} max={560} size={50} /> : null}
@@ -439,7 +443,8 @@ export const PropView: React.FC<{prop: Prop; local: number; t: number; fps: numb
       );
     }
     case 'stamp': {
-      const s = spring({frame: local - 4, fps, config: {damping: 11, stiffness: 180}});
+      const s = spring({frame: local - cue(prop.on, 4), fps, config: {damping: 11, stiffness: 180}});
+      const col = prop.good ? '#2e9d4f' : RED;
       const strike = prop.strike ? interpolate(local, [0, 10], [0, 1], clamp) : 0;
       // fit the word inside the stamp: ~0.7 em per bold capital
       const fs = Math.min(92, Math.floor(470 / (Math.max(1, prop.text.length) * 0.7)));
@@ -453,8 +458,8 @@ export const PropView: React.FC<{prop: Prop; local: number; t: number; fps: numb
             </g>
           ) : null}
           <g transform={`translate(0 ${prop.strike ? 90 : 0}) rotate(-8) scale(${interpolate(s, [0, 1], [2.2, 1])})`} opacity={Math.min(1, s * 2)}>
-            <rect x={-boxW / 2} y={-70} width={boxW} height={140} rx={10} fill="none" stroke={RED} strokeWidth={14} />
-            <text x={0} y={fs * 0.34} textAnchor="middle" fontSize={fs} fontWeight={900} fill={RED} fontFamily="VoxInter">{prop.text}</text>
+            <rect x={-boxW / 2} y={-70} width={boxW} height={140} rx={10} fill="none" stroke={col} strokeWidth={14} />
+            <text x={0} y={fs * 0.34} textAnchor="middle" fontSize={fs} fontWeight={900} fill={col} fontFamily="VoxInter">{prop.text}</text>
           </g>
         </g>
       );

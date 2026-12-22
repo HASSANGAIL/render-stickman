@@ -61,6 +61,7 @@ export const lintStick = (video: StickVideo, timing: TimingData, facts: string[]
   const all = numbersIn(video.lines.map((l) => l.text).join(' . '));
   const ok = new Set([...all, ...facts.flatMap((f) => [...numbersIn(f)])]);
   let generic = 0;
+  const steps = new Set<number>();
   video.lines.forEach((l, i) => {
     const n = 's' + String(i + 1).padStart(2, '0'), t = timing.lines[i], words = t.words ?? [], dur = t.end - t.start, p = l.prop;
     if (!p) bad.push(`${n} has no picture`);
@@ -80,6 +81,12 @@ export const lintStick = (video: StickVideo, timing: TimingData, facts: string[]
     if ((p?.kind === 'many' || p?.kind === 'num') && p.icon && !hasIcon(p.icon)) bad.push(`${n} no drawing "${p.icon}"`);
     if (p?.kind === 'step' && p.icon && !hasIcon(p.icon)) bad.push(`${n} no drawing "${p.icon}"`);
     if (p?.kind === 'num') cues.push([p.on, 'number']);
+    if (p?.kind === 'stamp') cues.push([p.on, 'stamp']);
+    // nothing but Pip for over a second at the start of a line
+    const first = p?.kind === 'pic' ? p.items.map((it) => it.on) : p?.kind === 'num' && !p.icon ? [p.on] : p?.kind === 'stamp' && !p.strike ? [p.on] : [undefined];
+    const wait = Math.min(...first.map((on) => (typeof on === 'string' ? Math.max(0, wordFrame(words, t.start, on)) : typeof on === 'number' ? on * dur * 30 : 0)));
+    if (wait > 45) bad.push(`${n} empty for ${(wait / 30).toFixed(1)} s before its picture comes`);
+    if (p?.kind === 'step') { if (steps.has(p.n)) bad.push(`${n} step ${p.n} is shown twice`); steps.add(p.n); }
     for (const [on, what] of cues) {
       if (typeof on !== 'string') continue;
       const f = wordFrame(words, t.start, on);

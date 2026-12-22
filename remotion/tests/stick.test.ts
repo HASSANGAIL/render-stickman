@@ -1,4 +1,5 @@
 // Each test is a mistake that really happened in the daily videos, so it can't come back.
+import {evenWidth} from '../src/shared/captions.ts';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {realignWords} from '../src/shared/captions.ts';
@@ -91,6 +92,8 @@ const faults: [string, RegExp, (v: StickVideo, t: TimingData) => void][] = [
   ['a stamp longer than its box', /stamp too long/, (v) => { v.lines[1].prop = {kind: 'stamp', text: 'PYROCUMULONIMBUS'}; }],
   ['headline casing', /casing/, (v) => { v.lines[0].label = '1932 · Australia'; }],
   ['the same picture twice in a row', /same picture/, (v) => { v.lines[1].prop = {kind: 'icon', name: 'plane'}; v.lines[0].prop = {kind: 'icon', name: 'plane'}; }],
+  ['a line that opens on nothing', /empty for/, (v, t) => { const w = t.lines[1].words!; w.forEach((x, i) => { if (i > 0) { x.start += 3; x.end += 3; } }); t.lines[1].end += 3; v.lines[1].prop = {kind: 'pic', items: [{icon: 'soldier', on: String(w[w.length - 1].w)}]}; }],
+  ['two step ones', /step 1 is shown twice/, (v) => { v.lines[0].prop = {kind: 'step', n: 1, text: 'STAY'}; v.lines[1].prop = {kind: 'step', n: 1, text: 'GO'}; }],
   ['captions from another script', /captions would not match/, (v) => { v.lines[1].text = 'The army brought two machine guns.'; }],
   ['a lost timing line', /another number of lines/, (_, t) => { t.lines.pop(); }],
 ];
@@ -98,4 +101,9 @@ for (const [name, want, edit] of faults) test(`the linter catches: ${name}`, () 
 
 test('a sourced fact may be on screen though the voice does not say it', () => {
   assert.match(check(() => {}, []).join('\n'), /1932 is not in the narration/);
+});
+
+test('a caption that needs two rows splits evenly, no word alone on the second', () => {
+  assert.equal(evenWidth([100, 100, 100], 900), 900);
+  assert.equal(evenWidth([300, 300, 300, 100], 920), 600);
 });
