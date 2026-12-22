@@ -1,6 +1,8 @@
 // Each test is a mistake that really happened in the daily videos, so it can't come back.
 import {evenWidth} from '../src/shared/captions.ts';
 import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {pronProblems} from '../scripts/pron-gate.mjs';
 import test from 'node:test';
 import {realignWords} from '../src/shared/captions.ts';
 import type {TimingData, TimingWord} from '../src/shared/types.ts';
@@ -98,6 +100,31 @@ const faults: [string, RegExp, (v: StickVideo, t: TimingData) => void][] = [
   ['a lost timing line', /another number of lines/, (_, t) => { t.lines.pop(); }],
 ];
 for (const [name, want, edit] of faults) test(`the linter catches: ${name}`, () => assert.match(check(edit).join('\n'), want));
+
+test('a long line changes its picture on a word, and only with words it has', () => {
+  const swap = (on: string) => (v: StickVideo) => { v.lines[1].then = [{on, prop: {kind: 'pic', items: [{icon: 'cannon'}]}}]; };
+  assert.deepEqual(check(swap('machine')), []);
+  assert.match(check(swap('cannon')).join('\n'), /is not said/);
+});
+
+test('the linter catches: over five seconds with nothing new', () => {
+  assert.match(check((v, t) => { t.lines[1].end += 6; t.duration += 6; }).join('\n'), /nothing new on screen/);
+});
+
+test('the pronunciation gate', () => {
+  const voice = Buffer.from('voice'), voice_sha256 = createHash('sha256').update(voice).digest('hex');
+  const video = {lines: [{text: 'In 1953, he paid $150,000.'}]};
+  const line = {text: video.lines[0].text, spoken: 'In nineteen fifty-three, he paid one hundred fifty thousand dollars.', heard: 'x', same: true};
+  const run = (q: object, sha = voice_sha256) => pronProblems(video, {voice_sha256: sha, lines: [{...line, ...q}]}, voice).join('\n');
+  assert.equal(run({}), '');
+  assert.equal(run({same: false, why: 'same sound'}), '');
+  assert.match(run({same: false}), /nobody has looked/);
+  assert.match(run({spoken: 'In 1953, he paid a lot.'}), /in digits/);
+  assert.match(run({spoken: 'he paid $150,000'}), /in digits/);
+  assert.match(run({text: 'other'}), /script changed/);
+  assert.match(run({}, 'old'), /another voice/);
+  assert.match(pronProblems(video, null, voice).join(), /no pron.json/);
+});
 
 test('a sourced fact may be on screen though the voice does not say it', () => {
   assert.match(check(() => {}, []).join('\n'), /1932 is not in the narration/);

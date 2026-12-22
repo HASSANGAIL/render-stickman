@@ -54,15 +54,16 @@ if (video.lines.length !== timing.lines.length) {
   console.warn(`render-stick: warning: ${video.lines.length} scenes but ${timing.lines.length} timed lines; re-run the narrator if the script changed`);
 }
 
-// the same rules as `npm run lint`; printed, never blocking, so an old video still renders
-try {
+// Gates: a problem in the pictures (src/stick/lint.ts) or in the pronunciation (pron.json) stops the render. Stills are never blocked.
+{
+  const {pronGate} = await import('./scripts/pron-gate.mjs');
   const {lintStick} = await import('./src/stick/lint.ts');
   const factsFile = join(dir, 'facts.json');
   const facts = existsSync(factsFile) ? readJson('facts.json').map((f) => f.on_screen) : [];
   const {bad, warn} = lintStick(video, timing, facts);
-  for (const m of [...bad, ...warn]) console.warn('render-stick: check: ' + m);
-} catch (e) {
-  console.warn('render-stick: data checks skipped: ' + e.message);
+  const stop = [...bad, ...(noVoice || still !== undefined ? [] : pronGate(dir))];
+  for (const m of [...stop, ...warn]) console.warn('render-stick: check: ' + m);
+  if (stop.length && still === undefined) fail(`${id} not rendered: ${stop.length} problem(s) above`);
 }
 
 // voice -> public/videos/<id>/voice.wav (served by staticFile)

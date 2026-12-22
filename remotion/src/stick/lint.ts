@@ -68,6 +68,15 @@ export const lintStick = (video: StickVideo, timing: TimingData, facts: string[]
     if (!l.pose && p?.kind !== 'split') bad.push(`${n} nobody on screen`);
     if (realignWords(l.text, words).map((w) => w.w).join(' ') !== l.text.split(/\s+/).join(' ')) bad.push(`${n} captions would not match the script`);
     const cues: [On | undefined, string][] = [];
+    const seen: number[] = []; // seconds into the line at which something new comes on
+    const steps1 = l.then ?? [];
+    steps1.reduce((before, step) => {
+      const f = typeof step.on === 'string' ? wordFrame(words, t.start, step.on) : step.on * dur * 30;
+      if (f <= before) bad.push(`${n} "then" pictures are not in spoken order ("${step.on}")`);
+      cues.push([step.on, 'next picture']);
+      return f;
+    }, 0);
+    for (const p of [l.prop, ...steps1.map((x) => x.prop)]) {
     if (p?.kind === 'pic') {
       if (!p.items.length || p.items.length > 4) bad.push(`${n} pic needs 1-4 drawings`);
       if (p.arrow && p.items.length !== 2) bad.push(`${n} an arrow needs exactly two drawings`);
@@ -82,28 +91,36 @@ export const lintStick = (video: StickVideo, timing: TimingData, facts: string[]
     if (p?.kind === 'step' && p.icon && !hasIcon(p.icon)) bad.push(`${n} no drawing "${p.icon}"`);
     if (p?.kind === 'num') cues.push([p.on, 'number']);
     if (p?.kind === 'stamp') cues.push([p.on, 'stamp']);
+    }
     // nothing but Pip for over a second at the start of a line
     const first = p?.kind === 'pic' ? p.items.map((it) => it.on) : p?.kind === 'num' && !p.icon ? [p.on] : p?.kind === 'stamp' && !p.strike ? [p.on] : [undefined];
     const wait = Math.min(...first.map((on) => (typeof on === 'string' ? Math.max(0, wordFrame(words, t.start, on)) : typeof on === 'number' ? on * dur * 30 : 0)));
     if (wait > 45) bad.push(`${n} empty for ${(wait / 30).toFixed(1)} s before its picture comes`);
     if (p?.kind === 'step') { if (steps.has(p.n)) bad.push(`${n} step ${p.n} is shown twice`); steps.add(p.n); }
     for (const [on, what] of cues) {
+      if (typeof on === 'number') seen.push(on * dur);
       if (typeof on !== 'string') continue;
       const f = wordFrame(words, t.start, on);
+      if (f >= 0) seen.push(f / 30);
       if (f < 0) bad.push(`${n} ${what}: "${on}" is not said in this line`);
       else if (dur * 30 - f < 9 && i + 1 < timing.lines.length && (timing.lines[i + 1].start - t.start) * 30 - f < 14) warn.push(`${n} ${what} ("${on}") comes on in the last moment`);
     }
+    // the same picture for over 5 s reads as a board we talk over (Hassan, 22 Dec); a crowd or ring that keeps moving is exempt
+    const until = (timing.lines[i + 1]?.start ?? timing.duration) - t.start, marks = [0, ...seen, until].sort((a, b) => a - b);
+    const still = Math.max(...marks.slice(1).map((x, k) => x - marks[k]));
+    if (still > 5 && !(p?.kind === 'many' && p.ring)) bad.push(`${n} nothing new on screen for ${still.toFixed(1)} s`);
     if (p?.kind === 'stamp' && p.text.length > 14) bad.push(`${n} stamp too long: ${p.text}`);
     if (p?.kind === 'icon' && GENERIC.has(p.name)) generic++;
     const label = l.label ?? '';
     if (label && label !== label.toUpperCase()) bad.push(`${n} headline casing: ${label}`);
-    for (const x of textsOf(p)) if (x && label && plain(x) === plain(label)) bad.push(`${n} "${x}" is written twice`);
+    const texts = [l.prop, ...steps1.map((x) => x.prop)].flatMap(textsOf);
+    for (const x of texts) if (x && label && plain(x) === plain(label)) bad.push(`${n} "${x}" is written twice`);
     // every figure on screen is one the voice says (or a listed, sourced fact)
-    for (const x of [label, ...textsOf(p)]) for (const v of onScreen(x.replace(/[A-Z]+/g, (w) => w.toLowerCase()))) if (!ok.has(v) && !(v === 1 || v === 0)) bad.push(`${n} "${x}": ${v} is not in the narration`);
+    for (const x of [label, ...texts]) for (const v of onScreen(x.replace(/[A-Z]+/g, (w) => w.toLowerCase()))) if (!ok.has(v) && !(v === 1 || v === 0)) bad.push(`${n} "${x}": ${v} is not in the narration`);
     if (p?.kind === 'timer' && p.unit !== 'clock') for (const v of [p.from, p.to]) if (v !== 0 && !ok.has(v)) bad.push(`${n} timer shows ${v}, not in the narration`);
     if (p?.kind === 'bars') for (const v of [p.a.value, p.b.value]) if (!ok.has(v) && !ok.has(v * 1000)) bad.push(`${n} bar shows ${v}, not in the narration`);
     const prev = video.lines[i - 1];
-    if (prev && p && JSON.stringify(prev.prop) === JSON.stringify(p)) bad.push(`${n} same picture as the line before`);
+    if (prev && p && JSON.stringify(prev.then?.length ? prev.then[prev.then.length - 1].prop : prev.prop) === JSON.stringify(p)) bad.push(`${n} same picture as the line before`);
     if (p?.kind === 'icon' && p.name === 'money' && !p.sign && /franc|paris/i.test(l.text)) warn.push(`${n} money in France shows $`);
   });
   if (generic > 3) bad.push(`${generic} lines show only a ?, tick, cross or bulb`);

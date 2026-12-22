@@ -224,7 +224,7 @@ const picSlots = (n: number, arrow: boolean, labelled: boolean): {size: number; 
   if (n <= 1) return {size: labelled ? 370 : 420, at: [[0, labelled ? -40 : 0]]};
   if (n === 2) return {size: arrow ? 245 : 290, at: [[-160, labelled ? -30 : 0], [160, labelled ? -30 : 0]]};
   if (n === 3) return {size: 212, at: [[-150, -190], [150, -190], [0, 150]]};
-  return {size: 225, at: [[-150, -165], [150, -165], [-150, 135], [150, 135]]};
+  return {size: 205, at: [[-150, -205], [150, -205], [-150, 145], [150, 145]]}; // room for a two-line label above the lower row
 };
 
 const Pic: React.FC<{prop: Extract<Prop, {kind: 'pic'}>; local: number; fps: number; cue: Cue}> = ({prop, local, fps, cue}) => {
@@ -328,8 +328,8 @@ export const PropView: React.FC<{prop: Prop; local: number; t: number; fps: numb
             <rect x={-150} y={-110} width={300} height={220} rx={18} fill={col} {...line} />
             {prop.tape || flip > 0.5 ? (
               <g opacity={prop.tape ? 1 : 0.0}>
-                <rect x={-150} y={-30} width={300} height={22} fill="#e8e8e8" opacity={0.85 + 0.15 * Math.sin(local / 3)} />
-                <rect x={-150} y={20} width={300} height={22} fill="#e8e8e8" opacity={0.85 + 0.15 * Math.sin(local / 3 + 1)} />
+                <rect x={-150} y={-62} width={300} height={25} fill="#fffdf7" opacity={0.85 + 0.15 * Math.sin(local / 3)} />
+                <rect x={-150} y={-11} width={300} height={25} fill="#fffdf7" opacity={0.85 + 0.15 * Math.sin(local / 3 + 1)} />
               </g>
             ) : null}
             <text x={0} y={80} textAnchor="middle" fontSize={30} fontWeight={800} fill={flip > 0.5 ? INK : PAPER} fontFamily="VoxInter">

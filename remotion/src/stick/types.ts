@@ -57,6 +57,8 @@ export type StickLine = {
   /** Pip's pose(s) while the line is said, spread evenly over it. Omit to hide Pip (e.g. a split scene). */
   pose?: PoseRef | PoseRef[];
   prop?: Prop;
+  /** For a long line: the picture changes to `prop` on the word `on`. In spoken order. */
+  then?: {on: On; prop: Prop}[];
   /** Short headline at the top, e.g. "1953 · MELBOURNE". */
   label?: string;
   sfx?: string | null;

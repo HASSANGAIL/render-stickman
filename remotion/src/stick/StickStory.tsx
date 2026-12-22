@@ -10,7 +10,7 @@ import {cueFrame} from './cue.ts';
 import type {On} from './cue.ts';
 import {INK, PAPER, PropView, YELLOW, resolvePose} from './props.tsx';
 import {StickFigure} from './StickFigure.tsx';
-import type {PoseRef, StickStoryProps} from './types.ts';
+import type {PoseRef, Prop, StickLine, StickStoryProps} from './types.ts';
 
 const BG = '#f4efe4';
 const GROUND = 1290;
@@ -52,6 +52,9 @@ const sway = (p: Pose, frame: number): Pose => ({
 });
 
 const BASE_FPS = 30;
+
+/** What is on screen when a line ends: its last picture. */
+const lastProp = (l: StickLine | undefined): string => JSON.stringify((l?.then?.length ? l.then[l.then.length - 1].prop : l?.prop) ?? null);
 
 const Headline: React.FC<{text: string; local: number}> = ({text, local}) => {
   const s = spring({frame: local, fps: BASE_FPS, config: {damping: 14, stiffness: 160}});
@@ -120,15 +123,24 @@ export const StickStory: React.FC<StickStoryProps> = ({video, timing, voiceFile}
   const drift = 1 + (cur.i % 2 === 0 ? 0.025 * t : 0.025 * (1 - t));
   const cam = punch * drift;
 
-  // The prop pops in when it changes from the previous line.
-  const prevProp = cur.i > 0 ? JSON.stringify(lines[cur.i - 1].prop ?? null) : 'start';
-  const newProp = JSON.stringify(line.prop ?? null) !== prevProp;
-  const pop = newProp ? spring({frame: local, fps: BASE_FPS, config: {damping: 12, stiffness: 170}}) : 1;
-
   // things inside a prop appear on the word that names them
-  const cue = (on: On | undefined, dflt: number) => cueFrame(tl?.words ?? [], tl?.start ?? 0, cur.to - cur.from, on, dflt);
+  const cueLine = (on: On | undefined, dflt: number) => cueFrame(tl?.words ?? [], tl?.start ?? 0, cur.to - cur.from, on, dflt);
 
-  const split = line.prop?.kind === 'split' ? line.prop : null;
+  // `then`: a long line changes its picture on a word. The picture now, and the frame of the line it came on.
+  let prop: Prop | undefined = line.prop;
+  let since = 0;
+  for (const step of line.then ?? []) {
+    const f = cueLine(step.on, 0);
+    if (local >= f) { prop = step.prop; since = f; }
+  }
+  const cue = (on: On | undefined, dflt: number) => (on === undefined ? dflt : cueLine(on, dflt) - since);
+
+  // The prop pops in when it changes from the picture before it.
+  const newProp = since > 0 || JSON.stringify(line.prop ?? null) !== (cur.i > 0 ? lastProp(lines[cur.i - 1]) : 'start');
+  const age = local - since;
+  const pop = newProp ? spring({frame: age, fps: BASE_FPS, config: {damping: 12, stiffness: 170}}) : 1;
+
+  const split = prop?.kind === 'split' ? prop : null;
   const pose = pipPose(lines, sp, frame);
   const series = video.series ?? null;
   const lastLine = cur.i === lines.length - 1;
@@ -175,9 +187,9 @@ export const StickStory: React.FC<StickStoryProps> = ({video, timing, voiceFile}
             </g>
           ) : (
             <g>
-              {line.prop ? (
+              {prop ? (
                 <g transform={`translate(${PROP.x} ${PROP.y}) scale(${PROP.s * pop})`}>
-                  <PropView prop={line.prop} local={newProp ? local : local + 60} t={t} fps={BASE_FPS} cue={cue} />
+                  <PropView prop={prop} local={newProp ? age : age + 60} t={since ? age / Math.max(1, cur.to - cur.from - since) : t} fps={BASE_FPS} cue={cue} />
                 </g>
               ) : null}
               {pose ? <StickFigure pose={sway(pose, frame)} x={PIP_X} y={GROUND} scale={0.95} frame={frame} talking={talking} /> : null}
@@ -230,9 +242,20 @@ export const StickStory: React.FC<StickStoryProps> = ({video, timing, voiceFile}
       <Captions pages={pages} />
 
       {voiceFile ? <Html5Audio name="Voice" src={staticFile(voiceFile)} volume={1} /> : null}
+      {sp.flatMap((s) =>
+        (lines[s.i].then ?? []).map((step, k) => {
+          const l = timing.lines[s.i];
+          const at = s.from + cueFrame(l?.words ?? [], l?.start ?? 0, s.to - s.from, step.on, 0);
+          return (
+            <Sequence key={`then${s.i}-${k}`} name="sfx pop" from={Math.round((at * fps) / BASE_FPS)} layout="none">
+              <Html5Audio src={staticFile('sfx/pop.wav')} volume={0.25} />
+            </Sequence>
+          );
+        }),
+      )}
       {sp.map((s) => {
         const l = lines[s.i];
-        const changed = JSON.stringify(l.prop ?? null) !== (s.i > 0 ? JSON.stringify(lines[s.i - 1].prop ?? null) : 'start');
+        const changed = JSON.stringify(l.prop ?? null) !== (s.i > 0 ? lastProp(lines[s.i - 1]) : 'start');
         const sfx = resolveSfx(l.sfx === undefined ? (changed && l.prop ? 'pop' : null) : l.sfx);
         if (!sfx) return null;
         return (
