@@ -1,0 +1,313 @@
+{
+ "id": "stick-01-black-box-full",
+ "kind": "stick",
+ "title": "The Black Box Is Bright Orange",
+ "fps": 60,
+ "width": 1080,
+ "height": 1920,
+ "voice": {
+  "engine": "kokoro-v1.0",
+  "voice": "am_fenrir",
+  "speed": 1.0,
+  "lang": "en-us",
+  "ipa": {
+   "record": "ɹᵻkˈɔːɹd"
+  }
+ },
+ "series": null,
+ "lines": [
+  {
+   "text": "Every airliner carries a black box.",
+   "pose": "hold",
+   "prop": {
+    "kind": "box",
+    "color": "black"
+   },
+   "label": "THE BLACK BOX"
+  },
+  {
+   "text": "It's bright orange.",
+   "pose": [
+    "shocked",
+    "point"
+   ],
+   "prop": {
+    "kind": "box",
+    "color": "flip"
+   }
+  },
+  {
+   "text": "In 1953, an Australian scientist named David Warren had a strange idea.",
+   "pose": "think",
+   "prop": {
+    "kind": "pic",
+    "items": [
+     {
+      "icon": "official",
+      "label": "DAVID WARREN"
+     },
+     {
+      "icon": "flask",
+      "label": "SCIENTIST",
+      "on": "scientist"
+     },
+     {
+      "icon": "bulb",
+      "on": "idea"
+     }
+    ]
+   },
+   "label": "1953 · MELBOURNE"
+  },
+  {
+   "text": "When a plane crashes, nobody knows what the pilots said or did in the last minutes.",
+   "pose": "shrug",
+   "prop": {
+    "kind": "pic",
+    "items": [
+     {
+      "icon": "plane",
+      "cross": true,
+      "crossOn": "crashes"
+     },
+     {
+      "icon": "officer",
+      "label": "PILOTS",
+      "on": "pilots"
+     }
+    ]
+   }
+  },
+  {
+   "text": "So why not record it?",
+   "pose": "pointUp",
+   "prop": {
+    "kind": "pic",
+    "items": [
+     {
+      "icon": "officer",
+      "label": "PILOTS"
+     },
+     {
+      "icon": "blackcase",
+      "label": "RECORD IT",
+      "on": "record"
+     }
+    ],
+    "arrow": true
+   }
+  },
+  {
+   "text": "He built a box that could. And almost nobody wanted it.",
+   "pose": [
+    "hold",
+    "sad"
+   ],
+   "prop": {
+    "kind": "pic",
+    "items": [
+     {
+      "icon": "blackcase",
+      "label": "HE BUILT IT"
+     },
+     {
+      "icon": "people",
+      "label": "NO THANKS",
+      "on": "nobody",
+      "cross": true,
+      "crossOn": "wanted"
+     }
+    ]
+   }
+  },
+  {
+   "text": "Officials weren't interested, and for years the idea sat on a shelf.",
+   "pose": "sad",
+   "prop": {
+    "kind": "box",
+    "color": "black",
+    "shelf": true
+   }
+  },
+  {
+   "text": "Then, in 1958, a British aviation official visited his lab, saw the prototype, and took it to London.",
+   "pose": [
+    "shocked",
+    "cheer"
+   ],
+   "prop": {
+    "kind": "pic",
+    "items": [
+     {
+      "icon": "flask",
+      "label": "HIS LAB"
+     },
+     {
+      "icon": "official",
+      "label": "FROM BRITAIN",
+      "on": "British"
+     },
+     {
+      "icon": "blackcase",
+      "label": "PROTOTYPE",
+      "on": "prototype"
+     },
+     {
+      "icon": "parliament",
+      "label": "LONDON",
+      "on": "took"
+     }
+    ]
+   },
+   "label": "1958"
+  },
+  {
+   "text": "Today, every big airliner carries one.",
+   "pose": "point",
+   "prop": {
+    "kind": "pic",
+    "items": [
+     {
+      "icon": "plane"
+     },
+     {
+      "icon": "recorder",
+      "label": "ONE EACH",
+      "on": "carries"
+     }
+    ]
+   }
+  },
+  {
+   "text": "So why the name black box?",
+   "pose": "think",
+   "prop": {
+    "kind": "stamp",
+    "text": "BLACK?",
+    "on": "black box"
+   }
+  },
+  {
+   "text": "In World War Two, British crews called their secret radar and radio gear black boxes, because it came in plain black cases.",
+   "pose": "explain",
+   "prop": {
+    "kind": "pic",
+    "items": [
+     {
+      "icon": "aircrew",
+      "label": "CREWS"
+     },
+     {
+      "icon": "radio",
+      "label": "RADAR AND RADIO",
+      "on": "radar"
+     },
+     {
+      "icon": "blackcase",
+      "label": "BLACK BOXES",
+      "on": "black"
+     }
+    ]
+   },
+   "label": "WORLD WAR TWO"
+  },
+  {
+   "text": "The nickname followed the flight recorder.",
+   "pose": "laugh",
+   "prop": {
+    "kind": "box",
+    "color": "black"
+   }
+  },
+  {
+   "text": "But a recorder lost in the wreckage is useless.",
+   "pose": "facepalm",
+   "prop": {
+    "kind": "pic",
+    "items": [
+     {
+      "icon": "recorder",
+      "label": "LOST"
+     },
+     {
+      "icon": "wreck",
+      "label": "WRECKAGE",
+      "on": "wreckage"
+     }
+    ]
+   }
+  },
+  {
+   "text": "So it's painted bright orange and covered in reflective tape.",
+   "pose": "point",
+   "prop": {
+    "kind": "pic",
+    "items": [
+     {
+      "icon": "brush",
+      "label": "BRIGHT ORANGE"
+     },
+     {
+      "icon": "recordertape",
+      "label": "REFLECTIVE TAPE",
+      "on": "reflective"
+     }
+    ]
+   }
+  },
+  {
+   "text": "If it sinks, it pings for at least thirty days, waiting to be found.",
+   "pose": "hold",
+   "prop": {
+    "kind": "box",
+    "color": "orange",
+    "sonar": true,
+    "tape": true
+   },
+   "label": "30+ DAYS"
+  },
+  {
+   "text": "And one of them was found almost two years after a crash, nearly four kilometres under the Atlantic. That search is our next story.",
+   "pose": "think",
+   "prop": {
+    "kind": "pic",
+    "items": [
+     {
+      "icon": "wave",
+      "label": "ATLANTIC"
+     },
+     {
+      "icon": "recordertape",
+      "label": "FOUND",
+      "on": "found"
+     },
+     {
+      "icon": "hourglass",
+      "label": "ALMOST 2 YEARS",
+      "on": "almost"
+     }
+    ]
+   },
+   "label": "NEXT STORY",
+   "then": [
+    {
+     "on": "nearly",
+     "prop": {
+      "kind": "pic",
+      "items": [
+       {
+        "icon": "submarine",
+        "label": "NEARLY 4 KM DOWN"
+       },
+       {
+        "icon": "magnifier",
+        "label": "THE SEARCH",
+        "on": "search"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

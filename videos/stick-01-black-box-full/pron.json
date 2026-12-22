@@ -1,0 +1,103 @@
+{
+ "voice_sha256": "75e84d45991e05bd8dcf72b6f1099e5cc48864af1ceed4200104528d766e1a50",
+ "lines": [
+  {
+   "text": "Every airliner carries a black box.",
+   "spoken": "Every airliner carries a black box.",
+   "heard": "Every airliner carries a black box.",
+   "same": true
+  },
+  {
+   "text": "It's bright orange.",
+   "spoken": "It's bright orange.",
+   "heard": "It's bright orange.",
+   "same": true
+  },
+  {
+   "text": "In 1953, an Australian scientist named David Warren had a strange idea.",
+   "spoken": "In nineteen fifty-three, an Australian scientist named David Warren had a strange idea.",
+   "heard": "In 1953, an Australian scientist named David Warren had a strange idea.",
+   "same": true
+  },
+  {
+   "text": "When a plane crashes, nobody knows what the pilots said or did in the last minutes.",
+   "spoken": "When a plane crashes, nobody knows what the pilots said or did in the last minutes.",
+   "heard": "When a plane crashes, nobody knows what the pilot said or did in the last minutes.",
+   "same": false,
+   "why": "pilots said: the two s sounds run together"
+  },
+  {
+   "text": "So why not record it?",
+   "spoken": "So why not record it?",
+   "heard": "So why not record it?",
+   "same": true
+  },
+  {
+   "text": "He built a box that could. And almost nobody wanted it.",
+   "spoken": "He built a box that could. And almost nobody wanted it.",
+   "heard": "He built a box that could, and almost nobody wanted it.",
+   "same": true
+  },
+  {
+   "text": "Officials weren't interested, and for years the idea sat on a shelf.",
+   "spoken": "Officials weren't interested, and for years the idea sat on a shelf.",
+   "heard": "Officials weren't interested, and for years the idea sat on a shelf.",
+   "same": true
+  },
+  {
+   "text": "Then, in 1958, a British aviation official visited his lab, saw the prototype, and took it to London.",
+   "spoken": "Then, in nineteen fifty-eight, a British aviation official visited his lab, saw the prototype, and took it to London.",
+   "heard": "Then, in 1958, a British aviation official visited his lab, saw the prototype and took it to London.",
+   "same": true
+  },
+  {
+   "text": "Today, every big airliner carries one.",
+   "spoken": "Today, every big airliner carries one.",
+   "heard": "Today every big airliner carries one.",
+   "same": true
+  },
+  {
+   "text": "So why the name black box?",
+   "spoken": "So why the name black box?",
+   "heard": "So why the name Black Box?",
+   "same": true
+  },
+  {
+   "text": "In World War Two, British crews called their secret radar and radio gear black boxes, because it came in plain black cases.",
+   "spoken": "In World War Two, British crews called their secret radar and radio gear black boxes, because it came in plain black cases.",
+   "heard": "In World War II, British crews called their secret radar and radio gear black boxes because it came in plain black cases.",
+   "same": false,
+   "why": "World War II = World War Two"
+  },
+  {
+   "text": "The nickname followed the flight recorder.",
+   "spoken": "The nickname followed the flight recorder.",
+   "heard": "The nickname followed the flight recorder.",
+   "same": true
+  },
+  {
+   "text": "But a recorder lost in the wreckage is useless.",
+   "spoken": "But a recorder lost in the wreckage is useless.",
+   "heard": "but a recorder lost in the wreckage is useless.",
+   "same": true
+  },
+  {
+   "text": "So it's painted bright orange and covered in reflective tape.",
+   "spoken": "So it's painted bright orange and covered in reflective tape.",
+   "heard": "So it's painted bright orange and covered in reflective tape.",
+   "same": true
+  },
+  {
+   "text": "If it sinks, it pings for at least thirty days, waiting to be found.",
+   "spoken": "If it sinks, it pings for at least thirty days, waiting to be found.",
+   "heard": "If it sinks it pings for at least thirty days waiting to be found.",
+   "same": true
+  },
+  {
+   "text": "And one of them was found almost two years after a crash, nearly four kilometres under the Atlantic. That search is our next story.",
+   "spoken": "And one of them was found almost two years after a crash, nearly four kilometres under the Atlantic. That search is our next story.",
+   "heard": "And one of them was found almost two years after a crash nearly four kilometers under the Atlantic. That search is our next story.",
+   "same": true
+  }
+ ]
+}
