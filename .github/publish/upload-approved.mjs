@@ -62,6 +62,9 @@ export const findFile = async (v, {dir, artifact}) => {
   return {file, sha: sha256(readFileSync(file))};
 };
 
+/** Titles already on the channel, without the test uploads listed in settings.json. */
+export const titlesOn = ({test_videos = []}, videos = []) => videos.filter((v) => !test_videos.includes(v.id)).map((v) => v.title);
+
 export const checkChannel = (settings, list) => {
   need((list.handle || '').toLowerCase() === settings.channel_handle.toLowerCase(), `wrong channel: ${list.handle || 'unknown'}, expected ${settings.channel_handle}`);
 };
@@ -130,7 +133,7 @@ const main = async ([cmd, ...args]) => {
     fetch: (v) => findFile(v, {dir: args[0], artifact: fromArtifact}),
     send: (v, file) => post({action: 'schedule', privacy: 'private', channel: settings.channel_handle, title: v.title, description: v.description, publish_at: v.publish_at}, file),
   };
-  const todo = plan({settings, cards, approved, now: new Date(), onChannel: (list.videos || []).map((x) => x.title)});
+  const todo = plan({settings, cards, approved, now: new Date(), onChannel: titlesOn(settings, list.videos)});
   if (!todo.length) console.log('every approved video is already on the channel');
   for (const v of todo) {
     console.log(`SCHEDULED day ${v.day} ${v.publish_at} https://youtu.be/${await uploadOne(v, io)} ${v.title}`);

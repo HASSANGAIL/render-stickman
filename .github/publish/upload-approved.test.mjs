@@ -5,7 +5,7 @@ import {mkdtempSync, writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {test} from 'node:test';
-import {cardHash, checkAnswer, checkChannel, checkFile, findFile, makeApproval, plan, publishAt, uploadOne} from './upload-approved.mjs';
+import {cardHash, checkAnswer, checkChannel, checkFile, findFile, makeApproval, plan, publishAt, titlesOn, uploadOne} from './upload-approved.mjs';
 
 const settings = {channel_handle: '@example', start_date: '2027-03-08', hour: 18, zone: 'America/New_York', max_per_run: 10};
 const cards = {
@@ -57,6 +57,12 @@ test('a video already on the channel is skipped, and at most max_per_run are pla
   const approved = {'stick-b': ok('stick-b'), 'stick-a': ok('stick-a')};
   assert.deepEqual(plan({settings, cards, approved, now, onChannel: ['A']}).map((v) => v.id), ['stick-b']);
   assert.deepEqual(plan({settings: {...settings, max_per_run: 1}, cards, approved, now}).map((v) => v.id), ['stick-a']);
+});
+
+test('a test upload with the same title does not count as already on the channel', () => {
+  const videos = [{id: 'test1', title: 'A'}, {id: 'real1', title: 'B'}];
+  assert.deepEqual(titlesOn({...settings, test_videos: ['test1']}, videos), ['B']);
+  assert.deepEqual(titlesOn(settings, undefined), []);
 });
 
 test('an already scheduled video whose day has passed does not block the next ones', () => {

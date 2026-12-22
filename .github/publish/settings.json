@@ -1,9 +1,13 @@
 {
  "channel_name": "Stickman Saw It",
- "channel_handle": "@StickmanSawIt",
+ "channel_handle": "@stickmansawit",
+ "n8n_credential": "YouTube account 2",
  "tiktok_handle": "",
  "start_date": "",
  "hour": 18,
  "zone": "America/New_York",
- "max_per_run": 10
+ "max_per_run": 10,
+ "test_videos": [
+  "4S_d_tYdrMI"
+ ]
 }
