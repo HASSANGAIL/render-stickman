@@ -8,7 +8,8 @@
 // Options: --concurrency N   --out <file>   --scale 0.5 (stills / quick drafts)
 // Env:     CHROME=/path/to/chrome  is passed on as --browser-executable
 import {spawnSync} from 'node:child_process';
-import {copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {copyFileSync, createReadStream, existsSync, mkdirSync, readFileSync, writeFileSync} from 'node:fs';
 import {availableParallelism, tmpdir} from 'node:os';
 import {dirname, join, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -109,4 +110,8 @@ if (still !== undefined) {
   const n = concurrency && concurrency !== true ? concurrency : String(Math.max(1, Math.min(8, availableParallelism())));
   run(['render', 'src/index.ts', 'StickStory', out, `--concurrency=${n}`, '--codec=h264', ...(bitrate && bitrate !== true ? [`--video-bitrate=${bitrate}`] : ['--crf=18']), ...common]);
   console.log(`rendered ${out} in ${((Date.now() - started) / 1000).toFixed(1)} s`);
+  // the fingerprint of the full file: whoever publishes it later can prove it is the reviewed one
+  const hash = createHash('sha256');
+  for await (const part of createReadStream(out)) hash.update(part);
+  console.log(`sha256 ${hash.digest('hex')}  ${id}.mp4`);
 }
