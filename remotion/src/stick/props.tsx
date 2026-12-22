@@ -477,7 +477,7 @@ export const PropView: React.FC<{prop: Prop; local: number; t: number; fps: numb
             return (
               <g key={i} transform={`translate(${i === 0 ? -150 : 150} ${-40 + i * 120}) rotate(${i === 0 ? -14 : 12}) scale(${s})`}>
                 <rect x={-110} y={-42} width={220} height={84} rx={10} fill={RED} />
-                <text x={0} y={22} textAnchor="middle" fontSize={56} fontWeight={900} fill={PAPER} fontFamily="VoxInter">SOLD</text>
+                <text x={0} y={(prop.tags?.[i] ?? '').length > 5 ? 17 : 22} textAnchor="middle" fontSize={(prop.tags?.[i] ?? '').length > 5 ? 46 : 56} fontWeight={900} fill={PAPER} fontFamily="VoxInter">{prop.tags?.[i] ?? 'SOLD'}</text>
               </g>
             );
           })}

@@ -64,6 +64,12 @@ jobs:
           ffmpeg -v error -y -i "out/$ID.mp4" -vf scale=720:-2 -c:v libx264 -preset veryfast -crf 26 -maxrate 2200k -bufsize 4400k \
             -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart "out/review/$ID-review.mp4"
           ls -l out/review | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Checks on the finished file (size, length, black, frozen, silence, loudness)
+        env:
+          ID: ${{ matrix.id }}
+        run: |
+          node remotion/scripts/check-render.mjs "out/$ID.mp4" "videos/$ID" > out/checks.txt || echo failed > out/checks-failed
+          tee -a "$GITHUB_STEP_SUMMARY" < out/checks.txt
       - name: Frame check sheet (one frame every 4 s)
         continue-on-error: true
         env:
@@ -71,6 +77,7 @@ jobs:
         run: |
           mkdir -p out/check
           ffmpeg -v error -y -i "out/$ID.mp4" -vf "fps=1/4,scale=270:-2,tile=6x3" -frames:v 1 "out/check/$ID-sheet.png"
+      # rules on the data come first in the log, checks on the file here; a failed check fails the job but keeps the files
       # three separate artifacts, so the small ones download in seconds
       - uses: actions/upload-artifact@v4
         with:
@@ -92,3 +99,5 @@ jobs:
           retention-days: 1
           if-no-files-found: error
           compression-level: 0
+      - name: Fail when a check failed
+        run: test ! -f out/checks-failed
