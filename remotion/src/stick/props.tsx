@@ -126,8 +126,6 @@ const Icon: React.FC<{name: IconName; frame: number}> = ({name, frame}) => {
           <rect x={-160} y={-130} width={320} height={260} rx={14} fill={INK} />
           <circle cx={0} cy={0} r={90} fill="#163a24" stroke="#4cd07d" strokeWidth={5} />
           <path d={`M 0 0 L ${90 * Math.cos(frame / 10)} ${90 * Math.sin(frame / 10)}`} stroke="#4cd07d" strokeWidth={6} />
-          <rect x={-120} y={-190} width={240} height={50} fill={RED} />
-          <text x={0} y={-152} textAnchor="middle" fontSize={34} fontWeight={800} fill={PAPER} fontFamily="VoxInter">SECRET</text>
         </g>
       );
     case 'wind': {
@@ -276,12 +274,17 @@ export const PropView: React.FC<{prop: Prop; local: number; t: number; fps: numb
       );
     case 'timer': {
       const v = Math.round(interpolate(t, [0.05, 0.85], [prop.from, prop.to], clamp));
-      const label = prop.unit === 'clock' ? `${Math.floor(v / 60)}:${String(v % 60).padStart(2, '0')}` : `${v}${prop.unit ? ' ' + prop.unit : ''}`;
+      // a calendar year shows bare ("1838", not "1838 year")
+      const unitShown = prop.unit === 'year' ? undefined : prop.unit;
+      const label = prop.unit === 'clock' ? `${Math.floor(v / 60)}:${String(v % 60).padStart(2, '0')}` : `${v}${unitShown ? ' ' + (v === 1 && unitShown.endsWith('s') ? unitShown.slice(0, -1) : unitShown) : ''}`;
+      // size the label box for the widest label the count reaches (mono, ~0.62 em per char)
+      const longest = Math.max(label.length, String(prop.to).length + (unitShown && unitShown !== 'clock' ? unitShown.length + 1 : 0));
+      const boxW = Math.max(300, longest * 40 + 70);
       return (
         <g>
           <circle r={150} fill={PAPER} {...line} />
           <path d={`M 0 0 L ${120 * Math.sin(t * Math.PI * 2)} ${-120 * Math.cos(t * Math.PI * 2)}`} stroke={RED} strokeWidth={10} strokeLinecap="round" />
-          <rect x={-150} y={180} width={300} height={90} rx={14} fill={INK} />
+          <rect x={-boxW / 2} y={180} width={boxW} height={90} rx={14} fill={INK} />
           <text x={0} y={245} textAnchor="middle" fontSize={64} fontWeight={800} fill={YELLOW} fontFamily="VoxMono">{label}</text>
         </g>
       );
@@ -289,14 +292,19 @@ export const PropView: React.FC<{prop: Prop; local: number; t: number; fps: numb
     case 'bars': {
       const max = Math.max(prop.a.value, prop.b.value) || 1;
       const g = interpolate(t, [0.05, 0.7], [0, 1], clamp);
+      // value labels shrink so the two never touch (each gets ~210px, mono ~0.6 em per char)
+      const unitTxt = prop.unit ? (/^[A-Za-z]{3,}/.test(prop.unit) ? ' ' : '') + prop.unit : '';
+      const longestVal = Math.max(String(prop.a.value).length, String(prop.b.value).length) + unitTxt.length;
+      const valueFs = Math.min(54, Math.floor(210 / (longestVal * 0.6)));
       const bar = (x: number, d: {label: string; value: number}, c: string) => {
         const h = (d.value / max) * 340 * g;
         return (
           <g transform={`translate(${x} 0)`}>
             <rect x={-70} y={170 - h} width={140} height={h} fill={c} {...line} strokeWidth={8} />
-            <text x={0} y={150 - h} textAnchor="middle" fontSize={54} fontWeight={800} fill={INK} fontFamily="VoxMono">
+            <text x={0} y={150 - h} textAnchor="middle" fontSize={valueFs} fontWeight={800} fill={INK} fontFamily="VoxMono">
               {Math.round(d.value * g)}
-              {prop.unit ?? ''}
+              {/* a word unit gets a space ("35 people"); short ones stay attached ("45%", "15k lives") */}
+              {unitTxt}
             </text>
             <text x={0} y={230} textAnchor="middle" fontSize={36} fontWeight={700} fill={INK} fontFamily="VoxInter">{d.label}</text>
           </g>
@@ -313,6 +321,9 @@ export const PropView: React.FC<{prop: Prop; local: number; t: number; fps: numb
     case 'stamp': {
       const s = spring({frame: local - 4, fps, config: {damping: 11, stiffness: 180}});
       const strike = prop.strike ? interpolate(local, [0, 10], [0, 1], clamp) : 0;
+      // fit the word inside the stamp: ~0.7 em per bold capital
+      const fs = Math.min(92, Math.floor(470 / (Math.max(1, prop.text.length) * 0.7)));
+      const boxW = Math.max(300, Math.min(540, prop.text.length * fs * 0.7 + 90));
       return (
         <g>
           {prop.strike ? (
@@ -322,8 +333,8 @@ export const PropView: React.FC<{prop: Prop; local: number; t: number; fps: numb
             </g>
           ) : null}
           <g transform={`translate(0 ${prop.strike ? 90 : 0}) rotate(-8) scale(${interpolate(s, [0, 1], [2.2, 1])})`} opacity={Math.min(1, s * 2)}>
-            <rect x={-250} y={-70} width={500} height={140} rx={10} fill="none" stroke={RED} strokeWidth={14} />
-            <text x={0} y={30} textAnchor="middle" fontSize={92} fontWeight={900} fill={RED} fontFamily="VoxInter">{prop.text}</text>
+            <rect x={-boxW / 2} y={-70} width={boxW} height={140} rx={10} fill="none" stroke={RED} strokeWidth={14} />
+            <text x={0} y={fs * 0.34} textAnchor="middle" fontSize={fs} fontWeight={900} fill={RED} fontFamily="VoxInter">{prop.text}</text>
           </g>
         </g>
       );
@@ -376,7 +387,8 @@ export const PropView: React.FC<{prop: Prop; local: number; t: number; fps: numb
           <rect x={-230} y={-120} width={460} height={240} rx={22} fill={PAPER} {...line} />
           <circle cx={-150} cy={0} r={62} fill={YELLOW} {...line} strokeWidth={8} />
           <text x={-150} y={28} textAnchor="middle" fontSize={84} fontWeight={900} fill={INK} fontFamily="VoxMono">{prop.n}</text>
-          <text x={40} y={18} textAnchor="middle" fontSize={prop.text.length > 9 ? 48 : 60} fontWeight={800} fill={INK} fontFamily="VoxInter">{prop.text}</text>
+          {/* text sits right of the number circle and shrinks to fit (~0.68 em per bold capital) */}
+          <text x={-68} y={20} textAnchor="start" fontSize={Math.min(60, Math.floor(280 / (Math.max(1, prop.text.length) * 0.68)))} fontWeight={800} fill={INK} fontFamily="VoxInter">{prop.text}</text>
         </g>
       );
     case 'letters': {
